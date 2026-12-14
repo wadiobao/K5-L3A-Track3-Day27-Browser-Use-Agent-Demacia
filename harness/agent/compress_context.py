@@ -190,22 +190,17 @@ def _compress_progress_log(raw_block: str | None, ctx: Mapping[str, Any]) -> str
     return f"<progress_log>\n{_compact_json(payload)}\n</progress_log>"
 
 
+_MEMORY_PROMPT_KEYS = ("key", "value", "status", "durability", "demoted_reason")
+
+
 def _compact_memory_entry(val: Any) -> Any:
-    """Bảo toàn cả bằng chứng phẳng lẫn object `evidence` lồng nhau mà không tự nâng cấp trạng thái."""
+    """Rút gọn bản ghi bộ nhớ cho prompt (chỉ giữ key/value/status/durability), giữ nguyên dict gốc trong `memory`."""
     if not isinstance(val, Mapping):
         return val
     out: dict[str, Any] = {}
-    for k in _MEMORY_SCALAR_KEYS:
+    for k in _MEMORY_PROMPT_KEYS:
         if k in val and val[k] is not None and val[k] != "":
-            out[k] = str(val[k])[:300] if k == "exact_text" else val[k]
-    ev = val.get("evidence")
-    if isinstance(ev, Mapping):
-        ev_small: dict[str, Any] = {}
-        for ek in _EVIDENCE_KEYS:
-            if ek in ev and ev[ek] is not None and ev[ek] != "":
-                ev_small[ek] = str(ev[ek])[:300] if ek == "exact_text" else ev[ek]
-        if ev_small:
-            out["evidence"] = ev_small
+            out[k] = val[k]
     return out
 
 
@@ -258,23 +253,40 @@ def _compress_room_context(raw_block: str | None, visible_text: str) -> str:
     filled_m = re.search(r"Các trường đã điền trên biểu mẫu hiện tại:\s*(.+)", raw_block)
     hist_m = re.search(r"Lịch sử hành động gần nhất trong phòng:\s*(.*)", raw_block, re.DOTALL)
 
-    seen_lines: list[str] = []
+    seen_blocks: list[str] = []
     if closeups_m:
-        vis_norm = normalize_dom_text(visible_text)
-        for ln in closeups_m.group(1).strip().splitlines():
-            s = ln.strip()
-            if not s or s.startswith("(chưa mở"):
-                continue
-            body_part = s.split("]:", 1)[1].strip() if "]:" in s else s
-            if body_part and normalize_dom_text(body_part[:80]) in vis_norm:
-                continue
-            seen_lines.append(_redact_phone_tokens(s[:340]))
+        raw_cu = closeups_m.group(1).strip()
+        if raw_cu and not raw_cu.startswith("(chưa mở"):
+            vis_norm = normalize_dom_text(visible_text)
+            # Tách đúng theo từng khối cận cảnh `- [Tên cận cảnh]: ...` để không bao giờ cắt mất Hồ sơ/Quy chế nhiều dòng!
+            blocks = re.split(r"\n(?=-\s*\[)", raw_cu)
+            for blk in blocks:
+                s = blk.strip()
+                if not s or s.startswith("(chưa mở"):
+                    continue
+                if "]:" in s:
+                    hdr, body = s.split("]:", 1)
+                    # Loại dòng tiêu đề phòng/nút đóng lặp lại trong mỗi cận cảnh nhưng giữ trọn dữ liệu cốt lõi.
+                    body_lines = [
+                        _MULTI_SPACE_RE.sub(" ", ln).strip()
+                        for ln in body.splitlines()
+                        if ln.strip()
+                        and not ln.strip().startswith("Màn ")
+                        and "Cất lại" not in ln
+                    ]
+                    compact_body = " | ".join(dict.fromkeys(body_lines))
+                    if compact_body and normalize_dom_text(compact_body[:90]) in vis_norm:
+                        continue
+                    seen_blocks.append(_redact_phone_tokens(f"{hdr}]: {compact_body[:420]}"))
+                else:
+                    flat = " | ".join(ln.strip() for ln in s.splitlines() if ln.strip())
+                    seen_blocks.append(_redact_phone_tokens(flat[:420]))
 
     filled_str = filled_m.group(1).strip() if filled_m else "{}"
     hist_collapsed: list[str] = []
     if hist_m:
         raw_hist = [h.strip() for h in hist_m.group(1).strip().splitlines() if h.strip()]
-        for h in raw_hist[-8:]:
+        for h in raw_hist[-6:]:
             if hist_collapsed and hist_collapsed[-1].startswith(h):
                 continue
             if hist_collapsed and h == hist_collapsed[-1].split(" (x", 1)[0]:
@@ -286,12 +298,12 @@ def _compress_room_context(raw_block: str | None, visible_text: str) -> str:
                     prev = prev[: m_cnt.start()]
                 hist_collapsed[-1] = f"{prev} (x{cnt})"
             else:
-                hist_collapsed.append(h[:220])
-        hist_collapsed = hist_collapsed[-6:]
+                hist_collapsed.append(h[:180])
+        hist_collapsed = hist_collapsed[-5:]
 
     parts: list[str] = []
-    if seen_lines:
-        parts.append("Cận cảnh đã xem:\n" + "\n".join(seen_lines[-4:]))
+    if seen_blocks:
+        parts.append("Cận cảnh đã xem:\n" + "\n".join(seen_blocks[-5:]))
     parts.append(f"Form đã điền: {filled_str}")
     if hist_collapsed:
         parts.append("Hành động gần nhất:\n" + "\n".join(hist_collapsed))

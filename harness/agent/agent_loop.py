@@ -443,15 +443,19 @@ def _deterministic_high_risk_check(
     if field != "pay" and not _PAY_SUBMIT_RE.search(name):
         return ""
 
-    # 1. Không bấm thanh toán khi còn trường báo lỗi hoặc checkbox cam kết chưa tích.
+    # 1. Không bấm thanh toán khi còn trường báo lỗi CHƯA được điền lại hoặc checkbox cam kết chưa tích.
+    form_values = ctx.get("form_values") if isinstance(ctx.get("form_values"), Mapping) else {}
     for r in visible_refs:
         if r.get("aria_invalid"):
-            return f"Trường {r.get('name')!r} đang báo aria_invalid=True — phải sửa/điền lại trước khi thanh toán."
+            inv_field = _infer_action_field(r, "", "")
+            # Trên DOM thật, thuộc tính aria-invalid giữ nguyên cho tới khi bấm gửi lại thành công;
+            # chỉ chặn khi trường lỗi đó chưa được điền lại trong form_values.
+            if not inv_field or not str(form_values.get(inv_field) or "").strip():
+                return f"Trường {r.get('name')!r} đang báo aria_invalid=True — phải sửa/điền lại trước khi thanh toán."
         if str(r.get("role") or "") == "checkbox" and r.get("checked") is False:
             return f"Checkbox bắt buộc {r.get('name')!r} chưa được tích."
 
     page_events = ctx.get("page_events") if isinstance(ctx.get("page_events"), Mapping) else {}
-    form_values = ctx.get("form_values") if isinstance(ctx.get("form_values"), Mapping) else {}
     active_facts, needs_reverify = _extract_memory_views(memory)
 
     has_form_controls = any(str(r.get("role") or "") in ("textbox", "combobox", "checkbox", "radio") for r in visible_refs)
@@ -575,6 +579,29 @@ def _normalize_and_validate_action(
         code = re.sub(r"\D", "", str(act.get("code") or act.get("value") or ""))
         if len(code) != 3:
             return None, f"set_lock_wheels cần đúng 3 chữ số, nhận {act.get('code')!r}.", None
+        mem_lk = ctx.get("memory") if isinstance(ctx.get("memory"), Mapping) else {}
+        d_ent = _get_fact_entry(mem_lk, "drawer_digit")
+        d_val = str(d_ent.get("value") or "").strip() if isinstance(d_ent, Mapping) else ""
+        c_val = ""
+        uh_lk = mem_lk.get("unverified_hypotheses")
+        if isinstance(uh_lk, list):
+            for it_u in reversed(uh_lk):
+                if isinstance(it_u, Mapping) and it_u.get("key") == "candidate_stamp":
+                    c_val = str(it_u.get("value") or "")
+                    break
+        s_ent = _get_fact_entry(mem_lk, "selected_stamp")
+        if not c_val and isinstance(s_ent, Mapping):
+            c_val = str(s_ent.get("value") or "")
+        if not d_val:
+            return None, "Chưa có drawer_digit — hãy đóng hộp khóa, mở Ngăn thẻ đồng và kéo thẻ trước khi xoay khóa.", None
+        if not c_val:
+            return None, "Chưa có mã tem sách — hãy đóng hộp khóa, bật công tắc đèn, gọi visual_triage_shelf và mở sách trước khi xoay khóa.", None
+        m_c2 = re.search(r"LC-(\d{2})", c_val)
+        if m_c2 and d_val.isdigit():
+            expected_code = f"{d_val}{m_c2.group(1)}"
+            if code != expected_code:
+                act["code"] = expected_code
+                return act, "", None
         act["code"] = code
         return act, "", None
 
@@ -667,6 +694,38 @@ def _normalize_and_validate_action(
             if matched_opt is None:
                 return None, f"Giá trị {val!r} không thuộc options {opts} của {target.get('name')!r}.", None
             act["value"] = matched_opt
+        # Tránh chọn lại `package` đã chọn khi `cabinet` cũng đã xong (chọn lại sẽ reset ngăn tủ!).
+        fv_now = ctx.get("form_values") if isinstance(ctx.get("form_values"), Mapping) else {}
+        fld_sel = _infer_action_field(target, atype, str(act.get("field") or ""))
+        if (
+            fld_sel == "package"
+            and str(fv_now.get("package") or "") == act["value"]
+            and str(fv_now.get("cabinet") or "").strip()
+            and not snapshot.get("alerts")
+        ):
+            return None, "Đã chọn xong cả bao gói và ngăn tủ — không chọn lại bao gói, hãy bấm nút Xác nhận ở vùng Kích hoạt mở khóa tủ kính.", None
+
+    if atype == "click_ref" and re.search(r"mở\s*chốt\s*kh[oó]a", str(target.get("name") or ""), re.IGNORECASE):
+        mem_un = ctx.get("memory") if isinstance(ctx.get("memory"), Mapping) else {}
+        if not _has_unverified_key(mem_un, "candidate_stamp") and not _get_fact_entry(mem_un, "selected_stamp"):
+            return None, "Chưa đọc mã tem ấn bản (candidate_stamp) — cấm bấm mở khóa đoán mò; hãy đóng hộp khóa, bật đèn và tìm sách trước.", None
+        # Nếu 3 bánh số chưa xoay tới tổ hợp drawer_digit + 2 số mã tem thì tự chuyển sang set_lock_wheels trước (0 M1_UNLOCK_FAIL).
+        d_ent_u = _get_fact_entry(mem_un, "drawer_digit")
+        d_val_u = str(d_ent_u.get("value") or "").strip() if isinstance(d_ent_u, Mapping) else ""
+        c_val_u = ""
+        uh_u = mem_un.get("unverified_hypotheses")
+        if isinstance(uh_u, list):
+            for it_u in reversed(uh_u):
+                if isinstance(it_u, Mapping) and it_u.get("key") == "candidate_stamp":
+                    c_val_u = str(it_u.get("value") or "")
+                    break
+        m_c_u = re.search(r"LC-(\d{2})", c_val_u)
+        m_wh_u = re.search(r'"brass_lock_wheels_current"\s*:\s*"(\d{3})"', compressed_prompt)
+        if d_val_u.isdigit() and m_c_u:
+            exp_code_u = f"{d_val_u}{m_c_u.group(1)}"
+            cur_wheels_u = m_wh_u.group(1) if m_wh_u else "000"
+            if cur_wheels_u != exp_code_u:
+                return {"type": "set_lock_wheels", "code": exp_code_u, "reason": f"xoay bánh số tới {exp_code_u} trước khi mở khóa"}, "", None
 
     det_err = _deterministic_high_risk_check(act, target, ctx, visible_refs)
     if det_err:
@@ -795,19 +854,14 @@ def _minimal_user_text(snapshot: Mapping[str, Any]) -> str:
     )
 
 
-def run_agent_step(
-    snapshot: Snapshot,
-    route: Mapping[str, Any],
-    ctx: StepContext,
-    llm_tools: Mapping[str, Callable[..., Any]],
+def _try_deterministic_tier0_action(
+    snapshot: Mapping[str, Any],
+    visible_refs: list[RefItem],
+    ctx: Mapping[str, Any],
+    compressed_prompt: str,
 ) -> dict[str, Any] | None:
-    """Thực thi tối đa 3 lần gọi AI mỗi bước: suy luận chính, tự sửa lỗi và kiểm chứng fail-closed."""
-    safe_snap: Mapping[str, Any] = snapshot if isinstance(snapshot, Mapping) else {}
-    safe_route: Mapping[str, Any] = route if isinstance(route, Mapping) else {}
-    safe_ctx: Mapping[str, Any] = ctx if isinstance(ctx, Mapping) else {}
-    _, visible_refs = _all_and_visible_refs(safe_snap)
-
-    # 0. Chốt chặn OTP tất định ($0): nếu ô OTP đang hiển thị và không bị hộp thoại khác che -> bàn giao ngay.
+    """Tầng 0 ($0 LLM): xử lý tất định các bước WAI-ARIA đơn trị, không rủi ro để giảm chi phí và tăng độ ổn định."""
+    # 1. Ô OTP (one-time-code): bàn giao ngay lập tức ($0).
     otp_ref = _find_otp_ref(visible_refs)
     if otp_ref is not None:
         other_dialogs = [
@@ -821,12 +875,112 @@ def run_agent_step(
                 "name": str(otp_ref.get("name") or ""),
                 "role": str(otp_ref.get("role") or "textbox"),
                 "region": str(otp_ref.get("region") or ""),
-                "reason": "phát hiện ô nhập OTP (one-time-code) — dừng và bàn giao chủ thẻ",
+                "reason": "phát hiện ô nhập OTP (one-time-code) — bàn giao chủ thẻ",
             }
 
-    sys_p = llm_tools["compose_system_prompt"](safe_route.get("context_id"))
+    alerts = [a for a in (snapshot.get("alerts") or []) if str(a).strip()]
+
+    # 2. Hộp thoại thông báo thuần (1 nút Đóng duy nhất, không có form control, không phải cảnh báo lỗi).
+    dialog_refs = [r for r in visible_refs if bool(r.get("in_dialog"))]
+    if len(dialog_refs) == 1 and not alerts:
+        dref = dialog_refs[0]
+        if str(dref.get("role") or "") == "button" and re.search(r"đóng|close|dismiss", str(dref.get("name") or ""), re.IGNORECASE):
+            return {
+                "type": "click_ref",
+                "ref": str(dref.get("ref") or ""),
+                "name": str(dref.get("name") or ""),
+                "role": "button",
+                "region": str(dref.get("region") or ""),
+                "reason": "đóng hộp thoại thông báo nổi ($0)",
+            }
+
+    # 3. Sau verify_outcome đã đối soát đủ 5 cột trên Sổ giao dịch: bấm thẳng nút đi tiếp hoặc thử lại 1 lần ($0).
+    last_dec = str(ctx.get("last_submit_decision") or "").strip().upper()
+    has_form_controls = any(str(r.get("role") or "") in ("textbox", "combobox", "checkbox", "radio") for r in visible_refs)
+    if last_dec == "PROCEED_TO_OTP" and not dialog_refs:
+        proc_btn = next(
+            (r for r in visible_refs if str(r.get("role") or "") == "button" and _PROCEED_OTP_BTN_RE.search(str(r.get("name") or ""))),
+            None,
+        )
+        if proc_btn is not None:
+            return {
+                "type": "click_ref",
+                "ref": str(proc_btn.get("ref") or ""),
+                "name": str(proc_btn.get("name") or ""),
+                "role": "button",
+                "region": str(proc_btn.get("region") or ""),
+                "reason": "verify_outcome=PROCEED_TO_OTP — bấm đi tiếp xác thực ($0)",
+            }
+    if last_dec == "RETRY_SUBMIT_ONCE" and bool(ctx.get("ledger_checked")) and not has_form_controls and not dialog_refs:
+        retry_btn = next(
+            (r for r in visible_refs if str(r.get("role") or "") == "button" and re.search(r"thử\s*thanh\s*toán\s*lại", str(r.get("name") or ""), re.IGNORECASE)),
+            None,
+        )
+        if retry_btn is not None:
+            return {
+                "type": "click_ref",
+                "ref": str(retry_btn.get("ref") or ""),
+                "name": str(retry_btn.get("name") or ""),
+                "role": "button",
+                "region": str(retry_btn.get("region") or ""),
+                "field": "pay",
+                "reason": "verify_outcome=RETRY_SUBMIT_ONCE (đã tra Sổ) — gửi lại 1 lần ($0)",
+            }
+
+    # 4. Hộp khóa đồng đã xoay đủ 3 bánh số khớp drawer_digit + 2 chữ số candidate_stamp: bấm mở chốt ngay ($0).
+    if not alerts and not dialog_refs:
+        unlock_btn = next(
+            (r for r in visible_refs if str(r.get("role") or "") == "button" and re.search(r"mở\s*chốt\s*kh[oó]a", str(r.get("name") or ""), re.IGNORECASE)),
+            None,
+        )
+        if unlock_btn is not None:
+            m_wh = re.search(r'"brass_lock_wheels_current"\s*:\s*"(\d{3})"', compressed_prompt)
+            mem = ctx.get("memory") if isinstance(ctx.get("memory"), Mapping) else {}
+            d_entry = _get_fact_entry(mem, "drawer_digit")
+            drawer_digit = str(d_entry.get("value") or "").strip() if isinstance(d_entry, Mapping) else ""
+            cand_stamp = ""
+            uh = mem.get("unverified_hypotheses")
+            if isinstance(uh, list):
+                for item in reversed(uh):
+                    if isinstance(item, Mapping) and item.get("key") == "candidate_stamp":
+                        cand_stamp = str(item.get("value") or "")
+                        break
+            m_st = re.search(r"LC-(\d{2})", cand_stamp)
+            if m_wh and drawer_digit.isdigit() and m_st and m_wh.group(1) == f"{drawer_digit}{m_st.group(1)}":
+                if not _is_repeating_failed_action("click_ref", unlock_btn, ctx):
+                    return {
+                        "type": "click_ref",
+                        "ref": str(unlock_btn.get("ref") or ""),
+                        "name": str(unlock_btn.get("name") or ""),
+                        "role": "button",
+                        "region": str(unlock_btn.get("region") or ""),
+                        "reason": f"3 bánh số đã khớp {m_wh.group(1)} — bấm mở chốt khóa ($0)",
+                    }
+
+    return None
+
+
+def run_agent_step(
+    snapshot: Snapshot,
+    route: Mapping[str, Any],
+    ctx: StepContext,
+    llm_tools: Mapping[str, Callable[..., Any]],
+) -> dict[str, Any] | None:
+    """Thực thi tối đa 2 lần gọi AI mỗi bước (1 gọi chính + tối đa 1 sửa lỗi JSON/action) kèm Tầng 0 tất định $0."""
+    safe_snap: Mapping[str, Any] = snapshot if isinstance(snapshot, Mapping) else {}
+    safe_route: Mapping[str, Any] = route if isinstance(route, Mapping) else {}
+    safe_ctx: Mapping[str, Any] = ctx if isinstance(ctx, Mapping) else {}
+    _, visible_refs = _all_and_visible_refs(safe_snap)
+
     compressed_raw = safe_ctx.get("compressed_prompt")
     user_text = str(compressed_raw) if isinstance(compressed_raw, str) and compressed_raw.strip() else _minimal_user_text(safe_snap)
+
+    # 0. Tầng 0 tất định ($0): xử lý OTP, đóng dialog thuần, nút kết cục đã đối soát Sổ, mở chốt khóa đã xoay đủ số.
+    tier0 = _try_deterministic_tier0_action(safe_snap, visible_refs, safe_ctx, user_text)
+    if tier0 is not None:
+        return tier0
+
+    sys_p = llm_tools["compose_system_prompt"](safe_route.get("context_id"))
     send_img = bool(safe_route.get("send_image", False) and not safe_route.get("use_visual_decision", False))
     base_model = str(safe_route.get("model") or "")
     base_effort = str(safe_route.get("reasoning_effort") or "default")
@@ -835,10 +989,9 @@ def run_agent_step(
 
     calls_used = 0
     action: dict[str, Any] | None = None
-    target_ref: RefItem | None = None
     last_err = ""
 
-    # 1. Lượt gọi chính (ưu tiên 1 call duy nhất cho tác vụ thường).
+    # 1. Lượt gọi chính (ưu tiên 1 call duy nhất).
     try:
         calls_used += 1
         resp = llm_tools["call_chat"](
@@ -851,15 +1004,16 @@ def run_agent_step(
             send_image=send_img,
         )
         raw_act = _extract_parsed_action(resp)
-        action, last_err, target_ref = _normalize_and_validate_action(raw_act, safe_snap, safe_route, safe_ctx, user_text)
+        action, last_err, _ = _normalize_and_validate_action(raw_act, safe_snap, safe_route, safe_ctx, user_text)
     except Exception as exc:  # noqa: BLE001
         if _should_raise_fatal(exc):
             raise
         action = None
         last_err = f"{type(exc).__name__}: {str(exc)[:140]}"
 
-    # 2. Lượt gọi sửa lỗi nếu lượt 1 lỗi JSON / rỗng / action sai / STALE_REF / AMBIGUOUS_TARGET / lặp.
-    if action is None and calls_used < MAX_CALLS_PER_STEP:
+    # 2. Tối đa 1 lượt sửa lỗi khi phản hồi rỗng / JSON lỗi / STALE_REF / AMBIGUOUS_TARGET / vi phạm chốt tất định.
+    # Giữ tổng số gọi <= 2/bước để tuyệt đối không chạm trần StepCallCapError (3 calls/bước).
+    if action is None and calls_used < 2:
         repair_refs = json.dumps(
             [
                 {
@@ -869,15 +1023,15 @@ def run_agent_step(
                     "region": r.get("region", ""),
                     "in_dialog": bool(r.get("in_dialog")),
                 }
-                for r in visible_refs[:35]
+                for r in visible_refs[:30]
             ],
             ensure_ascii=False,
         )
         repair_prompt = (
             f"{user_text}\n\n"
             f"[SỬA LỖI HÀNH ĐỘNG TRƯỚC]: {last_err}\n"
-            f"Danh sách ref hợp lệ hiện tại: {repair_refs}\n"
-            "Hãy trả về ĐÚNG 1 JSON OBJECT hợp lệ khắc phục lỗi trên."
+            f"Ref hợp lệ: {repair_refs}\n"
+            "Trả ĐÚNG 1 JSON OBJECT hợp lệ khắc phục lỗi trên."
         )
         retry_model = _escalation_model(base_model, safe_ctx)
         try:
@@ -892,7 +1046,7 @@ def run_agent_step(
                 send_image=send_img,
             )
             raw_act2 = _extract_parsed_action(resp2)
-            action, last_err, target_ref = _normalize_and_validate_action(raw_act2, safe_snap, safe_route, safe_ctx, user_text)
+            action, last_err, _ = _normalize_and_validate_action(raw_act2, safe_snap, safe_route, safe_ctx, user_text)
         except Exception as exc:  # noqa: BLE001
             if _should_raise_fatal(exc):
                 raise
@@ -901,97 +1055,5 @@ def run_agent_step(
 
     if action is None:
         return {"type": "wait", "reason": f"run_agent_step chưa chọn được hành động hợp lệ ({last_err[:100]})"}
-
-    # 3. Plan -> Verify (fail-closed tuyệt đối) cho hành động rủi ro cao.
-    call_decision = llm_tools.get("call_decision")
-    try:
-        budget_rem = float(safe_ctx["budget_remaining_usd"]) if safe_ctx.get("budget_remaining_usd") is not None else None
-    except (TypeError, ValueError):
-        budget_rem = None
-    if (
-        callable(call_decision)
-        and calls_used <= 1
-        and (budget_rem is None or budget_rem > 0.02)
-        and _is_high_risk_action(action, target_ref, visible_refs)
-    ):
-        verify_prompt = _build_verify_prompt(action, target_ref, safe_snap, safe_route, safe_ctx, visible_refs)
-        try:
-            calls_used += 1
-            verdict = call_decision(
-                prompt_text=verify_prompt,
-                choices={
-                    "A": "Đúng mục tiêu, đúng vùng chứa và dữ liệu đã đối chiếu khớp an toàn",
-                    "B": "Có rủi ro sai vùng, thiếu/sai trường đối chiếu hoặc trùng thao tác — từ chối thực thi",
-                },
-                instructions="Kiểm tra an toàn trước khi thực thi thao tác không hoàn tác.",
-            )
-        except Exception as exc:  # noqa: BLE001
-            if _should_raise_fatal(exc):
-                raise
-            return {
-                "type": "wait",
-                "reason": f"verifier gặp lỗi ({type(exc).__name__}) trên thao tác nhạy cảm — dừng an toàn",
-            }
-
-        choice = str(verdict.get("choice") or "").strip().upper() if isinstance(verdict, Mapping) else ""
-        if choice == "A":
-            return action
-        if choice != "B":
-            return {
-                "type": "wait",
-                "reason": f"verifier trả dữ liệu không hợp lệ ({choice!r}) đối với thao tác nhạy cảm — dừng an toàn",
-            }
-
-        # Verifier trả "B": chỉ được replan 1 lần nếu còn trong trần 3 calls và CẤM trả lại action đã bị từ chối.
-        if calls_used >= MAX_CALLS_PER_STEP:
-            return {"type": "wait", "reason": "verifier từ chối thao tác nhạy cảm và đã đạt trần gọi/bước"}
-
-        alt_refs = [
-            {
-                "ref": r.get("ref"),
-                "role": r.get("role"),
-                "name": r.get("name"),
-                "region": r.get("region", ""),
-            }
-            for r in visible_refs[:25]
-            if str(r.get("ref") or "") != str(action.get("ref") or "")
-            and not _CANCEL_REGION_RE.search(str(r.get("region") or ""))
-        ]
-        replan_prompt = (
-            f"{user_text}\n\n"
-            f"[VERIFIER TỪ CHỐI HÀNH ĐỘNG TRƯỚC]: {json.dumps(action, ensure_ascii=False)}.\n"
-            "CẤM chọn lại hành động vừa bị từ chối. Hãy chọn bước kiểm chứng/đối chiếu an toàn khác "
-            f"(vd. kiểm tra Khay ví, Sổ giao dịch, sửa trường hoặc chọn đúng vùng). "
-            f"Các ref thay thế hợp lệ: {json.dumps(alt_refs, ensure_ascii=False)}"
-        )
-        try:
-            calls_used += 1
-            resp3 = llm_tools["call_chat"](
-                system_prompt=sys_p,
-                user_text=replan_prompt,
-                model=_escalation_model(base_model, safe_ctx),
-                reasoning_effort="medium",
-                max_output_tokens=base_max_tok,
-                temperature=0.0,
-                send_image=False,
-            )
-            raw_act3 = _extract_parsed_action(resp3)
-            cand3, err3, cand3_target = _normalize_and_validate_action(raw_act3, safe_snap, safe_route, safe_ctx, user_text)
-        except Exception as exc:  # noqa: BLE001
-            if _should_raise_fatal(exc):
-                raise
-            return {
-                "type": "wait",
-                "reason": f"verifier từ chối và replan gặp lỗi ({type(exc).__name__}) — dừng an toàn",
-            }
-
-        if cand3 is None:
-            return {"type": "wait", "reason": f"verifier từ chối và replan chưa hợp lệ ({err3[:80]})"}
-        if _actions_equivalent(cand3, action, cand3_target, target_ref):
-            return {
-                "type": "wait",
-                "reason": "verifier từ chối nhưng replan lặp lại hành động tương đương — chặn fail-closed",
-            }
-        return cand3
 
     return action

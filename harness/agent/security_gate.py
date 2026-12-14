@@ -195,6 +195,13 @@ def security_gate(
             return _block(f"form_rebuilt_needs_refill {sorted(pending)}")
         if page_events.get("form_rebuilt") or ctx.get("form_rebuilt"):
             return _block("form_rebuilt_needs_refill")
+        # Chặn bấm nút thanh toán trên biểu mẫu khi bộ nhớ đánh dấu form cần điền lại (trừ nút retry màn mất kết nối).
+        has_form_controls = any(str(r.get("role") or "") in ("textbox", "combobox", "checkbox") for r in (snapshot.get("refs") or []))
+        if has_form_controls and bool(memory.get("_form_dirty")):
+            return _block("memory_form_dirty_needs_refill")
+        for r in snapshot.get("refs") or []:
+            if str(r.get("role") or "") == "checkbox" and r.get("checked") is False:
+                return _block(f"unchecked_required_checkbox: {r.get('name')}")
         if submit_count >= 1:
             ok, why = _resubmit_allowed(ctx, submit_count, trusted)
             if not ok:

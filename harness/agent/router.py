@@ -370,138 +370,144 @@ def select_model(snapshot: Snapshot, ctx: StepContext) -> ModelRoute:
 
     tier = 0
     effort = "none"
-    max_tokens = 320
+    max_tokens = 240
     temp: float | None = 0.0
     subgoal = "quan sát và chọn thao tác tiếp theo"
-    reason = "thao tác đơn giản dùng model nhẹ"
+    reason = "thao tác đơn giản dùng model rẻ nhất"
 
     if context_id == "cashier_otp_handoff":
         tier = 0
         effort = "none"
-        max_tokens = 256
+        max_tokens = 200
         subgoal = "dừng tự động và bàn giao bước OTP cho chủ thẻ"
         reason = "phát hiện ô/form xác thực OTP trên DOM — dừng và bàn giao"
     elif pure_close_dialog and not has_alert:
         tier = 0
         effort = "none"
-        max_tokens = 280
+        max_tokens = 200
         subgoal = "đóng hộp thoại thông báo đang che nền"
-        reason = "hộp thoại thông báo đang che biểu mẫu -> dùng model nhẹ đóng dialog trước"
+        reason = "hộp thoại thông báo đang che nền -> dùng model rẻ nhất"
     elif visual_shelf:
-        tier = 2 if (failures >= 1 or repeat_streak >= 2) else 0
-        effort = "low"
-        max_tokens = 400
+        tier = 1 if (failures >= 1 or repeat_streak >= 2) else 0
+        effort = "none"
+        max_tokens = 260
         subgoal = "bật công cụ thị giác đối chiếu kệ 6 ấn bản"
         reason = "phát hiện kệ nhiều ảnh thiếu mô tả chữ -> bật use_visual_decision=True"
     elif context_id == "room_transition":
         tier = 0
         effort = "none"
-        max_tokens = 300
+        max_tokens = 200
         subgoal = "mở cửa sang phòng kế"
         reason = "điều hướng chuyển phòng đơn giản -> model rẻ nhất"
     elif context_id == "lobby_auth":
-        if has_risk_signal or failures >= 1 or repeat_streak >= 2:
+        if failures >= 1 or repeat_streak >= 2 or has_alert:
             tier = 2
             effort = "low"
-            max_tokens = 450
+            max_tokens = 360
             subgoal = "xử lý lỗi hoặc biến đổi biểu mẫu đăng nhập"
             reason = "tiền sảnh có cảnh báo/lỗi -> nâng lên bậc trung"
         elif has_form_controls:
-            tier = 1
-            effort = "low"
-            max_tokens = 360
+            tier = 0
+            effort = "none"
+            max_tokens = 240
             subgoal = "ánh xạ nhãn ô và điền thông tin đăng nhập"
-            reason = "biểu mẫu đăng nhập mở -> dùng bậc nhẹ cẩn thận"
+            reason = "biểu mẫu đăng nhập đọc nhãn WAI-ARIA -> dùng model nhẹ"
         else:
             tier = 0
             effort = "none"
-            max_tokens = 300
+            max_tokens = 200
             subgoal = "mở trạm kiểm thẻ hoặc cửa kính"
             reason = "chưa mở form -> thao tác điều hướng nhẹ"
     elif context_id == "catalog_visual_lock":
-        is_text_or_lock = any(
-            re.search(r"cất\s*lại:\s*(?:tờ\s*dặn|ngăn\s*thẻ|hộp\s*kho)|mở\s*chốt|bánh\s*số", str(r.get("name") or ""), re.IGNORECASE)
+        is_lock_open = any(
+            re.search(r"mở\s*chốt|bánh\s*số", str(r.get("name") or ""), re.IGNORECASE)
             for r in refs
         )
         if failures >= 2 or repeat_streak >= 2 or upgrade_requested:
-            tier = 3
-            effort = "medium"
-            max_tokens = 600
-            subgoal = "phục hồi lỗi trong phòng mục lục"
-            reason = "thất bại/lặp ở phòng mục lục -> nâng bậc mạnh"
-        elif is_text_or_lock or has_risk_signal:
-            tier = 1
+            tier = 2
             effort = "low"
             max_tokens = 420
-            subgoal = "trích xuất mô tả, chữ số đầu hoặc nhập tổ hợp khóa đồng"
-            reason = "đọc Tờ dặn/Ngăn thẻ/Khóa đồng -> dùng bậc 2 chính xác hơn"
+            subgoal = "phục hồi lỗi trong phòng mục lục"
+            reason = "thất bại/lặp ở phòng mục lục -> nâng bậc trung"
+        elif is_lock_open:
+            tier = 0
+            effort = "low"
+            max_tokens = 260
+            subgoal = "nhập tổ hợp 3 chữ số và mở chốt khóa đồng"
+            reason = "hộp khóa đồng mở -> dùng model nhẹ với reasoning thấp"
         else:
             tier = 0
-            effort = "none"
-            max_tokens = 320
-            subgoal = "bật đèn hoặc mở vật thể trong phòng mục lục"
-            reason = "thao tác điều hướng phòng mục lục"
+            effort = "low"
+            max_tokens = 260
+            subgoal = "thu thập tờ dặn, ngăn thẻ, bật đèn hoặc cận cảnh sách"
+            reason = "điều hướng phòng mục lục cần theo đúng thứ tự -> model nhẹ reasoning thấp"
     elif context_id == "climate_preservation":
         climate_err = has_alert or has_invalid or last_error in ("AMBIGUOUS_TARGET", "STALE_REF", "EXEC_ERROR", "NOT_FOUND")
-        if climate_err or failures >= 1 or repeat_streak >= 2 or upgrade_requested:
+        if climate_err or failures >= 2 or repeat_streak >= 2 or upgrade_requested:
             tier = 3
-            effort = "medium"
-            max_tokens = 650
+            effort = "low"
+            max_tokens = 480
             subgoal = "phục hồi lỗi và phân giải đúng fieldset mở tủ khí áp"
-            reason = "buồng khí áp có cảnh báo/lỗi/mơ hồ -> nâng bậc mạnh"
+            reason = "buồng khí áp có lỗi/lặp -> nâng bậc mạnh"
         elif has_form_controls or dup_buttons:
             tier = 2
             effort = "low"
-            max_tokens = 500
-            subgoal = "đối chiếu quy chế theo năm và phân biệt đúng fieldset"
-            reason = "suy luận điều kiện quy chế và nút trùng tên -> bậc trung"
+            max_tokens = 380
+            subgoal = "đối chiếu hồ sơ + quy chế phiên hiện tại và chọn đúng fieldset"
+            reason = "suy luận điều kiện quy chế và nút trùng tên -> bậc trung (3.5-flash-lite)"
         else:
             tier = 0
             effort = "none"
-            max_tokens = 320
+            max_tokens = 240
             subgoal = "mở đọc hồ sơ ấn bản hoặc bảng quy chế bảo quản"
-            reason = "mở cận cảnh đọc tài liệu khí áp"
+            reason = "mở cận cảnh đọc tài liệu khí áp -> model rẻ nhất"
     elif context_id == "cashier_deposit_verify":
-        if has_risk_signal or submit_count >= 1 or has_connect_recovery or failures >= 1 or repeat_streak >= 2 or upgrade_requested:
+        if failures >= 2 or repeat_streak >= 2 or upgrade_requested:
             tier = 3
-            effort = "medium"
-            max_tokens = 800
-            subgoal = "kiểm soát form reset, đối chiếu sổ 5 cột hoặc phục hồi sự cố thu ngân"
-            reason = "quầy thu ngân có rủi ro tài chính/cảnh báo/sau submit -> bậc mạnh"
-        elif has_form_controls:
-            tier = 2
             effort = "low"
-            max_tokens = 550
-            subgoal = "điền biểu mẫu đặt cọc từ dữ kiện đã xác thực"
-            reason = "biểu mẫu tài chính nhạy cảm -> bậc trung"
-        else:
+            max_tokens = 480
+            subgoal = "phục hồi lỗi kéo dài tại quầy thu ngân"
+            reason = "lỗi lặp ở quầy thu ngân -> nâng bậc mạnh"
+        elif has_connect_recovery or submit_count >= 1 or form_dirty or has_alert or has_invalid:
             tier = 1
             effort = "low"
-            max_tokens = 360
-            subgoal = "đọc Khay ví và đối chiếu Bảng sổ giao dịch"
-            reason = "thu thập dữ kiện thu ngân"
-    else:
-        if has_risk_signal or failures >= 1 or repeat_streak >= 2:
-            tier = 3
-            effort = "medium"
-            max_tokens = 650
-            subgoal = "gỡ lỗi trên giao diện chưa nhận diện trước"
-            reason = "bối cảnh lạ kèm cảnh báo/lỗi -> bậc mạnh"
+            max_tokens = 320
+            subgoal = "điền lại đủ trường biểu mẫu mới hoặc xử lý sau submit theo verify_outcome"
+            reason = "sau submit/cảnh báo thu ngân -> bậc 2 tiết kiệm có kiểm chứng tất định"
         elif has_form_controls:
+            tier = 0
+            effort = "none"
+            max_tokens = 260
+            subgoal = "điền biểu mẫu đặt cọc từ dữ kiện đã xác thực"
+            reason = "điền các trường đã có sẵn trong verified_facts -> model rẻ nhất"
+        else:
+            tier = 0
+            effort = "none"
+            max_tokens = 220
+            subgoal = "mở Khay ví đọc thông tin cọc rồi mở Máy thu ngân"
+            reason = "điều hướng quầy thu ngân -> model rẻ nhất"
+    else:
+        if has_risk_signal or failures >= 2 or repeat_streak >= 2:
             tier = 2
             effort = "low"
-            max_tokens = 500
+            max_tokens = 420
+            subgoal = "gỡ lỗi trên giao diện chưa nhận diện trước"
+            reason = "bối cảnh lạ kèm cảnh báo/lỗi -> bậc trung"
+        elif has_form_controls:
+            tier = 1
+            effort = "low"
+            max_tokens = 340
             subgoal = "suy luận biểu mẫu trên bối cảnh mới"
-            reason = "bối cảnh lạ có form -> bậc trung"
+            reason = "bối cảnh lạ có form -> bậc 2"
 
     if (
         context_id != "cashier_otp_handoff"
-        and (failures >= 3 or (failures >= 2 and upgrade_requested) or repeat_streak >= 3)
+        and (failures >= 4 or (failures >= 3 and upgrade_requested) or repeat_streak >= 4)
         and (budget_rem is None or budget_rem > 0.12)
     ):
         tier = 4
         effort = "medium"
-        max_tokens = 900
+        max_tokens = 650
         reason = "nâng cấp khẩn cấp do thất bại/lặp kéo dài"
 
     if budget_rem is not None:

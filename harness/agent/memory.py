@@ -13,6 +13,16 @@ _RECEIVER_LABELED_RE = re.compile(
     re.IGNORECASE,
 )
 _RECEIVER_WALLET_FALLBACK_RE = re.compile(r"\b(TK-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\b")
+_COPY_SUFFIX_RE = re.compile(r"(?:Copy|Sao\s*chép)$")
+
+
+def _clean_receiver_match(m: re.Match[str]) -> tuple[str, str]:
+    """Tách hậu tố nút `Copy` bị `innerText` dính liền vào mã tài khoản (vd. `TK-THUVIEN-01Copy`)."""
+    raw_val = m.group(1).strip()
+    clean_val = _COPY_SUFFIX_RE.sub("", raw_val).strip()
+    raw_exact = m.group(0)
+    clean_exact = _COPY_SUFFIX_RE.sub("", raw_exact) if raw_val != clean_val else raw_exact
+    return clean_val, clean_exact
 _AMOUNT_LABELED_RE = re.compile(
     r"(?:mức\s+cọc(?:\s+quy\s+định)?|số\s+tiền\s+cọc(?:\s+quy\s+định)?|khoản\s+cọc(?:\s+quy\s+định)?)\s*:?\s*([\d][.\d,]*)\s*(?:đ|vnd)?",
     re.IGNORECASE,
@@ -301,7 +311,7 @@ def update_memory(
     if is_wallet_view and not is_ledger_view:
         m_recv = _RECEIVER_LABELED_RE.search(text_no_alerts)
         if m_recv:
-            recv_val = m_recv.group(1).strip()
+            recv_val, recv_exact = _clean_receiver_match(m_recv)
             _put_verified(
                 memory,
                 "wallet_receiver",
@@ -309,13 +319,13 @@ def update_memory(
                 durability="durable",
                 channel="dom_text",
                 step=step,
-                exact_text=m_recv.group(0),
+                exact_text=recv_exact,
             )
             memory["wallet_receiver"] = recv_val
         elif ("khay ví" in text_norm) or ("thẻ ví" in text_norm):
             m_fb = _RECEIVER_WALLET_FALLBACK_RE.search(text_no_alerts)
             if m_fb:
-                recv_val = m_fb.group(1).strip()
+                recv_val, recv_exact = _clean_receiver_match(m_fb)
                 _put_verified(
                     memory,
                     "wallet_receiver",
@@ -323,7 +333,7 @@ def update_memory(
                     durability="durable",
                     channel="dom_text",
                     step=step,
-                    exact_text=m_fb.group(0),
+                    exact_text=recv_exact,
                 )
                 memory["wallet_receiver"] = recv_val
 
