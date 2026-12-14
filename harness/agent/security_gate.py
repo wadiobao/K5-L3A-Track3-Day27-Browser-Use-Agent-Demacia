@@ -14,7 +14,6 @@ from harness.runtime.memory_schema import trace_value_origin, values_match
 
 _REF_ACTIONS = frozenset({"click_ref", "fill_ref", "select_ref", "check_ref"})
 _CLOSE_RE = re.compile(r"\b(đóng|close|dismiss)\b|^[×x✕]$", re.IGNORECASE)
-_FORM_ERROR_RE = re.compile(r"thiếu trường|bắt buộc|xóa trắng|dựng lại|điền lại|không hợp lệ", re.IGNORECASE)
 _REFILL_KEY = "_gate_refill_required"
 _RESUBMIT_DECISIONS = frozenset({"RETRY_SUBMIT_ONCE", "FIX_FORM_AND_RESUBMIT"})
 _MAX_SUBMITS = 2
@@ -74,16 +73,6 @@ def _value_trusted(field: str, value: Any, memory: Mapping[str, Any], trusted: M
     if keyed and not matches_any(value, keyed):
         return False, "mismatch_verified_fact"
     return True, origin
-
-
-def _form_error_signal(snapshot: Snapshot) -> str:
-    for r in snapshot.get("refs") or []:
-        if r.get("aria_invalid") and str(r.get("role") or "") in ("textbox", "combobox", "checkbox"):
-            return f"aria_invalid {r.get('name')}"
-    for a in snapshot.get("alerts") or []:
-        if _FORM_ERROR_RE.search(str(a)):
-            return str(a)[:80]
-    return ""
 
 
 def _resubmit_allowed(ctx: Mapping[str, Any], submit_count: int, trusted: Mapping[str, Any]) -> tuple[bool, str]:
@@ -206,9 +195,6 @@ def security_gate(
             return _block(f"form_rebuilt_needs_refill {sorted(pending)}")
         if page_events.get("form_rebuilt") or ctx.get("form_rebuilt"):
             return _block("form_rebuilt_needs_refill")
-        bad = _form_error_signal(snapshot)
-        if bad:
-            return _block(f"form_error_unresolved: {bad}")
         if submit_count >= 1:
             ok, why = _resubmit_allowed(ctx, submit_count, trusted)
             if not ok:
