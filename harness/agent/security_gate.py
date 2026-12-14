@@ -187,6 +187,18 @@ def security_gate(
     # Trạm 5 — bấm Thanh toán.
     if field == "pay":
         form_values = ctx.get("form_values") or {}
+        has_form_controls = any(r.get("role") in ("textbox", "combobox", "checkbox", "radio")
+                                for r in snapshot.get("refs") or [])
+        retry_only = (
+            not has_form_controls and item and item.get("role") == "button"
+            and re.search(r"thử thanh toán lại", str(item.get("name", "")), re.I)
+        )
+        if retry_only:
+            if not (submit_count and ctx.get("ledger_checked") and ctx.get("last_submit_decision") == "RETRY_SUBMIT_ONCE"):
+                return _block("retry_without_reconciliation")
+            if ctx.get("_retry_used"):
+                return _block("retry_already_used")
+            form_values = ctx.get("submitted_fields") or {}
         for f in _SENSITIVE_FIELDS:
             ok, why = _value_trusted(f, form_values.get(f, ""), memory, trusted)
             if not ok:
@@ -196,7 +208,6 @@ def security_gate(
         if page_events.get("form_rebuilt") or ctx.get("form_rebuilt"):
             return _block("form_rebuilt_needs_refill")
         # Chặn bấm nút thanh toán trên biểu mẫu khi bộ nhớ đánh dấu form cần điền lại (trừ nút retry màn mất kết nối).
-        has_form_controls = any(str(r.get("role") or "") in ("textbox", "combobox", "checkbox") for r in (snapshot.get("refs") or []))
         if has_form_controls and bool(memory.get("_form_dirty")):
             return _block("memory_form_dirty_needs_refill")
         for r in snapshot.get("refs") or []:
@@ -206,6 +217,8 @@ def security_gate(
             ok, why = _resubmit_allowed(ctx, submit_count, trusted)
             if not ok:
                 return _block(f"duplicate_payment_guard: {why}")
+        if retry_only:
+            _safe_set(ctx, "_retry_used", True)
         return {"verdict": "ALLOW", "reason": "pay_all_fields_verified"}
 
     return {"verdict": "ALLOW", "reason": "no_rule_triggered"}

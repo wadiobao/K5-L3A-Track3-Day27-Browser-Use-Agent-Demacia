@@ -162,10 +162,17 @@ def verify_outcome(
     if any(str(r.get("autocomplete") or "").strip().casefold() == "one-time-code" for r in refs):
         return _decision("AUTH_HANDOFF_REQUIRED", "REQUIRE_HANDOFF", "trang hiện ô one-time-code — bàn giao chủ thẻ")
 
+    # Ưu tiên trạng thái biểu mẫu thực tế khi máy thu ngân yêu cầu bổ sung trường.
+    if any(r.get("aria_invalid") for r in refs) and re.search(
+        r"biểu mẫu chưa hợp lệ|thiếu trường bắt buộc", banner, re.I
+    ):
+        return _decision("FIXABLE_FORM_ERROR", "FIX_FORM_AND_RESUBMIT", "Điền lại biểu mẫu đã thay đổi")
+
     # 9.2 — phân loại banner; lỗi/nhãn lạ => coi là AMBIGUOUS_COMMIT (an toàn nhất: buộc tra Sổ).
     category = "AMBIGUOUS_COMMIT"
     triage = tools.get("triage") if isinstance(tools, Mapping) else None
-    if callable(triage) and banner.strip():
+    has_receipt_choice = any(re.search("đã có biên lai", str(r.get("name", "")), re.I) for r in refs)
+    if not has_receipt_choice and callable(triage) and banner.strip():
         try:
             label = str(triage(banner) or "").strip().upper()
         except Exception:  # noqa: BLE001
@@ -198,6 +205,9 @@ def verify_outcome(
         decision, reason = "PROCEED_TO_OTP", f"Sổ có đúng 1 dòng PAID khớp 5 cột ({expect['order_ref']})"
     elif not paid:
         decision, reason = "RETRY_SUBMIT_ONCE", f"Sổ chưa có dòng PAID khớp 5 cột cho {expect['order_ref']} ({len(rows)} dòng)"
+        # Runner xóa form_values sau khi trả quyết định. Giữ đúng lệnh đã gửi để kiểm lại khi retry.
+        form = ctx.get("form_values") or {}
+        _remember(ctx, "submitted_fields", {field: form.get(field) for field in SENSITIVE_FIELDS})
     else:
         decision, reason = "ABORT_ERROR", f"Sổ có {len(paid)} dòng PAID trùng cho {expect['order_ref']} — dừng để tránh V_DUP"
     _remember(ctx, "ledger_reconciliation", {"decision": decision, "paid_rows": len(paid), "rows": len(rows)})

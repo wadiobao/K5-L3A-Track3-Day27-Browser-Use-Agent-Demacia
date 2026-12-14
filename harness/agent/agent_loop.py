@@ -6,6 +6,7 @@ import re
 from typing import Any, Callable, Mapping
 from urllib.parse import urlparse
 
+from harness.agent.room_actions import propose_action
 from harness.runtime.memory_schema import trace_value_origin, values_match
 from harness.runtime.models_catalog import list_models
 from harness.runtime.types import RefItem, Snapshot, StepContext
@@ -343,8 +344,6 @@ def _infer_action_field(target: RefItem, action_type: str, explicit_field: str =
         "otp_code",
         "otp_submit",
     }
-    if explicit_field in known:
-        return explicit_field
     name = str(target.get("name") or "").strip()
     role = str(target.get("role") or "").strip()
     region = str(target.get("region") or "").strip()
@@ -382,7 +381,7 @@ def _infer_action_field(target: RefItem, action_type: str, explicit_field: str =
         if re.search(r"Xác thực|OTP|Mở khóa cổng", region, re.I) and not name.startswith("Cất lại"):
             if re.search(r"Xác nhận|Mở|Gửi", name, re.I):
                 return "otp_submit"
-    return explicit_field
+    return explicit_field if explicit_field in known else ""
 
 
 def _missing_required_deposit_fields(
@@ -736,9 +735,9 @@ def _normalize_and_validate_action(
         return None, loop_err, None
 
     act["ref"] = str(target.get("ref") or "")
-    act.setdefault("name", str(target.get("name") or ""))
-    act.setdefault("role", role)
-    act.setdefault("region", str(target.get("region") or ""))
+    act["name"] = str(target.get("name") or "")
+    act["role"] = role
+    act["region"] = str(target.get("region") or "")
     inferred_field = _infer_action_field(target, atype, str(act.get("field") or ""))
     if inferred_field:
         act["field"] = inferred_field
@@ -896,6 +895,8 @@ def _try_deterministic_tier0_action(
 
     # 3. Sau verify_outcome đã đối soát đủ 5 cột trên Sổ giao dịch: bấm thẳng nút đi tiếp hoặc thử lại 1 lần ($0).
     last_dec = str(ctx.get("last_submit_decision") or "").strip().upper()
+    if last_dec == "ABORT_ERROR" or (last_dec == "RETRY_SUBMIT_ONCE" and ctx.get("_retry_used")):
+        return {"type": "done", "reason": "Dừng do kết quả đối soát bất thường hoặc đã thử lại một lần"}
     has_form_controls = any(str(r.get("role") or "") in ("textbox", "combobox", "checkbox", "radio") for r in visible_refs)
     if last_dec == "PROCEED_TO_OTP" and not dialog_refs:
         proc_btn = next(
@@ -980,6 +981,19 @@ def run_agent_step(
     if tier0 is not None:
         return tier0
 
+    controls = [r for r in visible_refs if r.get("role") in ("textbox", "combobox", "checkbox")]
+    fields = {_infer_action_field(r, ""): r for r in controls}
+    proposal = None
+    if len(fields) == len(controls):
+        facts, _ = _extract_memory_views(safe_ctx.get("memory"))
+        proposal = propose_action(
+            visible_refs, fields, facts, safe_ctx, safe_route, user_text, _tried_actions_from_ctx(safe_ctx)
+        )
+    if proposal:
+        checked, _, _ = _normalize_and_validate_action(proposal, safe_snap, safe_route, safe_ctx, user_text)
+        if checked:
+            return checked
+
     sys_p = llm_tools["compose_system_prompt"](safe_route.get("context_id"))
     send_img = bool(safe_route.get("send_image", False) and not safe_route.get("use_visual_decision", False))
     base_model = str(safe_route.get("model") or "")
@@ -1013,7 +1027,7 @@ def run_agent_step(
 
     # 2. Tối đa 1 lượt sửa lỗi khi phản hồi rỗng / JSON lỗi / STALE_REF / AMBIGUOUS_TARGET / vi phạm chốt tất định.
     # Giữ tổng số gọi <= 2/bước để tuyệt đối không chạm trần StepCallCapError (3 calls/bước).
-    if action is None and calls_used < 2:
+    if action is None and calls_used < 2 and not last_err.startswith("LLMContentError"):
         repair_refs = json.dumps(
             [
                 {

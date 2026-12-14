@@ -287,6 +287,23 @@ def update_memory(
     step = int((ctx or {}).get("step_index") or 0)
     events = _read_page_events(memory, ctx)
 
+    # Chỉ đọc chi tiết đang mở. Tên đồ vật ở nền cũng xuất hiện trong text.
+    closeup = next((str(r.get("name", "")) for r in refs
+                    if str(r.get("name", "")).startswith("Cất lại:")), "")
+    if events["room_changed"]:
+        memory.pop("room_notes", None)
+    notes = memory.setdefault("room_notes", {})
+    if "Hồ sơ" in closeup:
+        year = re.search(r"Năm xuất bản\s*:?\s*(\d{4})\b", text, re.I)
+        if year:
+            notes["year"] = int(year.group(1))
+    elif "quy chế" in closeup.casefold():
+        notes["rules"] = text
+    elif "tờ dặn" in closeup.casefold():
+        request = re.search(r"(?:lấy giúp|nhờ bạn|rút giúp|tìm giúp)[^\n]*:\s*([^\n]+)", text, re.I)
+        if request:
+            notes["request"] = request.group(1).strip()
+
     # Bảo toàn dữ kiện nạp sẵn khi chạy lẻ Quầy Thu Ngân (resume_memory).
     preset_stamp = str(memory.get("selected_stamp") or "").strip()
     if preset_stamp and not _has_active_verified(memory, "selected_stamp"):
