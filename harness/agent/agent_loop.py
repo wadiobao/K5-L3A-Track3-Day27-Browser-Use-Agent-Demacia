@@ -571,7 +571,12 @@ def _normalize_and_validate_action(
         if not bool(route.get("use_visual_decision")):
             return None, "Không được gọi visual_triage_shelf khi router chưa bật use_visual_decision=True.", None
         if "vision_shelf_result" in compressed_prompt:
-            return None, "Đã có kết quả thị giác SLOT_k — hãy click chọn vị trí sách tương ứng.", None
+            notes = (ctx.get("memory") or {}).get("room_notes") or {}
+            previous = re.search(r'"vision_shelf_result"\s*:\s*"SLOT_(\d+)\b', compressed_prompt)
+            if (not previous or previous[1] not in notes.get("rejected_slots", [])
+                    or notes.get("rechecked")):
+                return None, "Đã có kết quả thị giác SLOT_k — hãy click chọn vị trí sách tương ứng.", None
+            notes["rechecked"] = True
         return act, "", None
 
     if atype == "set_lock_wheels":

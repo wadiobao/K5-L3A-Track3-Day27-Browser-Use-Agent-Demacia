@@ -76,20 +76,22 @@ def _catalog(notes, facts, memory, refs, close, route, prompt):
     pull = _button(refs, "^Kéo ngăn thẻ")
     if pull:
         return _action(pull)
-    if close and not _button(refs, "^Mở chốt"):
+    unlock = _button(refs, "^Mở chốt")
+    if close and not unlock:
         return _action(close)
     if not notes.get("request"):
-        return _action(_button(refs, "^Tờ dặn"))
+        return _action(_button(refs, "Tờ dặn"))
     if not facts.get("drawer_digit"):
-        return _action(_button(refs, "^Ngăn thẻ"))
+        return _action(_button(refs, "Ngăn thẻ"))
     candidates = memory.get("unverified_hypotheses", [])
     if isinstance(candidates, Mapping):
         candidates = candidates.values()
     if any(isinstance(c, Mapping) and c.get("key") == "candidate_stamp" for c in candidates):
-        unlock = _button(refs, "^Mở chốt")
-        return _action(unlock or _button(refs, "^Hộp kho[áa]"))
+        return _action(unlock or _button(refs, "Hộp kho[áa]"))
+    if close:
+        return _action(close)
     if not any(r.get("role") == "img" and "vị trí" in r.get("name", "").casefold() for r in refs):
-        return _action(_button(refs, "^Đèn bàn"))
+        return _action(_button(refs, "^Đèn\\b"))
     block = re.search(r"<route_and_tools>\s*(.*?)\s*</route_and_tools>", prompt, re.S)
     if not block:
         return None
@@ -101,6 +103,13 @@ def _catalog(notes, facts, memory, refs, close, route, prompt):
         return None
     slot = re.match(r"SLOT_(\d+)\b", str(tools.get("vision_shelf_result", "")))
     if slot:
+        rejected = notes.get("rejected_slots", [])
+        if slot.group(1) in rejected:
+            if not route.get("use_visual_decision") or notes.get("rechecked"):
+                return {"type": "done", "reason": "Kết quả ảnh vẫn trùng tem bị từ chối, dừng để tránh thử mò"}
+            return {"type": "visual_triage_shelf",
+                    "query": notes["request"] + f"\nLoại trừ SLOT_{slot[1]} vì tem đã bị từ chối. Đối chiếu lại các ảnh còn lại.",
+                    "reason": "Đọc lại kệ sau khi chốt bác bỏ tem"}
         return _action(_button(refs, rf"vị trí\s+{slot.group(1)}$"))
     if route.get("use_visual_decision") and tools.get("visual_triage_shelf_available"):
         return {"type": "visual_triage_shelf", "query": notes["request"], "reason": "Đối chiếu bìa với tờ dặn"}
@@ -129,7 +138,15 @@ def _deposit(facts, fields, filled, refs, close):
 
 
 def propose_action(refs, fields, facts, ctx, route, prompt, history):
-    if any(r.get("in_dialog") for r in refs) or ctx.get("consecutive_failures"):
+    if any(r.get("in_dialog") for r in refs):
+        return None
+    # Ref cũ chưa thực thi. Phân giải lại duy nhất một lần trên ảnh chụp mới.
+    if ctx.get("consecutive_failures") and not (
+        ctx.get("consecutive_failures") == 1 and history
+        and history[-1].get("error_code") == "STALE_REF"
+        and history[-1].get("action_type") == "click_ref"
+        and history[-1].get("room") == "m1"
+    ):
         return None
     memory = ctx.get("memory") or {}
     notes = memory.get("room_notes") or {}
@@ -141,7 +158,8 @@ def propose_action(refs, fields, facts, ctx, route, prompt, history):
         if close and re.search("hồ sơ|quy chế", close["name"], re.I):
             return _action(close)
         return _preservation(notes, fields, filled, refs)
-    if _button(refs, "^Ngăn thẻ") and _button(refs, "^Tờ dặn"):
+    props = [r for r in refs if r.get("region") == "Căn phòng"] or refs
+    if _button(props, "Ngăn thẻ") and _button(props, "Tờ dặn"):
         return _catalog(notes, facts, memory, refs, close, route, prompt)
     if _button(refs, "^Khay ví") and _button(refs, "^Máy thu ngân"):
         return _deposit(facts, fields, filled, refs, close)

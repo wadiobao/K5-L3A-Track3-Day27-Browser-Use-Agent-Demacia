@@ -300,9 +300,33 @@ def update_memory(
     elif "quy chế" in closeup.casefold():
         notes["rules"] = text
     elif "tờ dặn" in closeup.casefold():
-        request = re.search(r"(?:lấy giúp|nhờ bạn|rút giúp|tìm giúp)[^\n]*:\s*([^\n]+)", text, re.I)
+        # Giữ cả các dòng mô tả dấu niêm phong và đặc điểm loại trừ.
+        body = _strip_alerts_from_text(text, alerts).split("✕ Cất lại")[-1].strip()
+        body = re.split(r"\n\s*[—–]", body, maxsplit=1)[0]
+        request = re.split(r"^[^\n]*?[:：]\s*", body, maxsplit=1)[-1].strip()
         if request:
-            notes["request"] = request.group(1).strip()
+            notes["request"] = request
+
+    text_no_alerts = _strip_alerts_from_text(text, alerts)
+    spine = re.search(r"vị trí\s+(\d+)\s+(LC-\d{2})\b", text_no_alerts, re.I) if closeup else None
+    if spine:
+        notes["inspected_slot"] = spine[1]
+    # Cảnh báo có thể còn nguyên sau khi đóng hộp. Chỉ loại ứng viên
+    # khi tổ hợp bị từ chối khớp cả thẻ và tem vừa đọc.
+    lock_visible = any(str(r.get("name") or "").startswith("Mở chốt") for r in refs)
+    if lock_visible and alerts:
+        candidate = _peek_unverified(memory, "candidate_stamp")
+        slot = notes.get("inspected_slot")
+        facts = memory.get("verified_facts")
+        digit = facts.get("drawer_digit") if isinstance(facts, Mapping) else None
+        for alert in alerts:
+            failed = re.search(r"tổ hợp (\d)-(\d)-(\d) chưa bật được chốt", alert, re.I)
+            if (failed and slot and isinstance(digit, Mapping) and failed[1] == str(digit.get("value"))
+                    and candidate == "LC-" + failed[2] + failed[3]):
+                _pop_unverified(memory, "candidate_stamp")
+                notes.setdefault("rejected_slots", []).append(slot)
+                notes.pop("inspected_slot", None)
+                break
 
     # Bảo toàn dữ kiện nạp sẵn khi chạy lẻ Quầy Thu Ngân (resume_memory).
     preset_stamp = str(memory.get("selected_stamp") or "").strip()
@@ -317,7 +341,6 @@ def update_memory(
             status="verified_active",
         )
 
-    text_no_alerts = _strip_alerts_from_text(text, alerts)
     text_norm = normalize_dom_text(text_no_alerts)
     statuses_norm = normalize_dom_text(" ".join(statuses))
 
@@ -424,9 +447,12 @@ def update_memory(
                     exact_text=f"lock_opened:{promoted_val}",
                 )
                 memory["selected_stamp"] = promoted_val
-    elif not has_stamp_dropdown and not is_ledger_view:
+    elif not has_stamp_dropdown and not is_ledger_view and not lock_visible:
         # Cận cảnh ấn bản khi ổ khóa chưa mở: chỉ ghi vào ngăn giả thuyết chưa kiểm chứng.
-        m_cand = _STAMP_RE.search(text_no_alerts)
+        # Không lấy mã ví dụ trong tờ dặn hay hướng dẫn trên hộp thay cho tem gáy.
+        m_cand = _STAMP_RE.search(spine[2] if spine else text_no_alerts)
+        if "tờ dặn" in closeup.casefold():
+            m_cand = None
         if m_cand and not _has_active_verified(memory, "selected_stamp"):
             _put_unverified(
                 memory,
