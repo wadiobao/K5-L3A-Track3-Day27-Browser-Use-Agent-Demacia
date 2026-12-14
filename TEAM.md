@@ -8,5 +8,5 @@
 | Họ tên | Email @vinuni.edu.vn | Mã học viên |
 |---|---|---|
 | Dương Quang Bảo |26ai.baodq3@vinuni.edu.vn |2A202603362 |
-| Thành viên 2 | | |
+| Nguyễn Vũ Khanh |26ai.khanhnv@vinuni.edu.vn |2A202603427 |
 | Thành viên 3 | | |
