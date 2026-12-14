@@ -8,16 +8,11 @@ from harness.runtime.types import Action, GateVerdict, RefItem, Snapshot, StepCo
 
 import re
 
-from harness.runtime.memory_schema import _iter_fact_entries, trace_value_origin, values_match
+from harness.agent.fact_lookup import SENSITIVE_FIELDS as _SENSITIVE_FIELDS
+from harness.agent.fact_lookup import matches_any, verified_values
+from harness.runtime.memory_schema import trace_value_origin, values_match
 
 _REF_ACTIONS = frozenset({"click_ref", "fill_ref", "select_ref", "check_ref"})
-_SENSITIVE_FIELDS = ("artifact_stamp", "receiver", "amount")
-_FIELD_KEY_HINTS = {
-    "artifact_stamp": ("stamp", "tem"),
-    "receiver": ("receiver", "recipient", "account", "tai_khoan"),
-    "amount": ("amount", "deposit", "so_tien"),
-}
-_INACTIVE = frozenset({"needs_reverify", "unverified", "stale", "invalidated"})
 _CLOSE_RE = re.compile(r"\b(đóng|close|dismiss)\b|^[×x✕]$", re.IGNORECASE)
 _FORM_ERROR_RE = re.compile(r"thiếu trường|bắt buộc|xóa trắng|dựng lại|điền lại|không hợp lệ", re.IGNORECASE)
 _REFILL_KEY = "_gate_refill_required"
@@ -75,13 +70,8 @@ def _value_trusted(field: str, value: Any, memory: Mapping[str, Any], trusted: M
     if origin not in ("verified_active", "trusted"):
         return False, f"origin={origin}"
     # Đối chiếu theo khóa: nếu bộ nhớ có dữ kiện đúng loại, giá trị phải khớp ít nhất một dữ kiện đó.
-    hints = _FIELD_KEY_HINTS[field]
-    keyed = [
-        e for e in _iter_fact_entries(memory.get("verified_facts") if isinstance(memory, Mapping) else None)
-        if any(h in str(e.get("key") or "").casefold() for h in hints)
-        and str(e.get("status") or "verified_active").strip().casefold() not in _INACTIVE
-    ]
-    if keyed and not any(values_match(value, e.get("value")) for e in keyed):
+    keyed = verified_values(memory, field)
+    if keyed and not matches_any(value, keyed):
         return False, "mismatch_verified_fact"
     return True, origin
 
