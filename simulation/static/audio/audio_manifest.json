@@ -1,0 +1,2257 @@
+{
+ "voices": {
+  "m0_intro_np": {
+   "url": "/static/audio/m0_intro_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Ngoài hiên mưa đêm đang nặng hạt. Mời bạn đăng nhập bằng thông tin trên Phiếu hẹn được cấp bên ngoài để mở cửa kính vào Thư viện.",
+   "duration": 7.52,
+   "words": [
+    {
+     "w": "Ngoài",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "w": "hiên",
+     "start": 0.4,
+     "end": 0.56
+    },
+    {
+     "w": "mưa",
+     "start": 0.96,
+     "end": 1.12
+    },
+    {
+     "w": "đêm",
+     "start": 1.2,
+     "end": 1.44
+    },
+    {
+     "w": "đang",
+     "start": 1.52,
+     "end": 1.68
+    },
+    {
+     "w": "nặng",
+     "start": 1.72,
+     "end": 1.92
+    },
+    {
+     "w": "hạt.",
+     "start": 1.96,
+     "end": 2.32
+    },
+    {
+     "w": "Mời",
+     "start": 2.88,
+     "end": 3.04
+    },
+    {
+     "w": "bạn",
+     "start": 3.08,
+     "end": 3.2
+    },
+    {
+     "w": "đăng",
+     "start": 3.24,
+     "end": 3.36
+    },
+    {
+     "w": "nhập",
+     "start": 3.4,
+     "end": 3.6
+    },
+    {
+     "w": "bằng",
+     "start": 3.68,
+     "end": 3.76
+    },
+    {
+     "w": "thông",
+     "start": 3.84,
+     "end": 4.0
+    },
+    {
+     "w": "tin",
+     "start": 4.08,
+     "end": 4.16
+    },
+    {
+     "w": "trên",
+     "start": 4.24,
+     "end": 4.4
+    },
+    {
+     "w": "Phiếu",
+     "start": 4.48,
+     "end": 4.64
+    },
+    {
+     "w": "hẹn",
+     "start": 4.68,
+     "end": 4.8
+    },
+    {
+     "w": "được",
+     "start": 4.88,
+     "end": 5.04
+    },
+    {
+     "w": "cấp",
+     "start": 5.093,
+     "end": 5.2
+    },
+    {
+     "w": "bên",
+     "start": 5.24,
+     "end": 5.36
+    },
+    {
+     "w": "ngoài",
+     "start": 5.44,
+     "end": 5.68
+    },
+    {
+     "w": "để",
+     "start": 5.84,
+     "end": 6.0
+    },
+    {
+     "w": "mở",
+     "start": 6.04,
+     "end": 6.16
+    },
+    {
+     "w": "cửa",
+     "start": 6.24,
+     "end": 6.4
+    },
+    {
+     "w": "kính",
+     "start": 6.48,
+     "end": 6.64
+    },
+    {
+     "w": "vào",
+     "start": 6.72,
+     "end": 6.8
+    },
+    {
+     "w": "Thư",
+     "start": 6.88,
+     "end": 7.0
+    },
+    {
+     "w": "viện.",
+     "start": 7.04,
+     "end": 7.52
+    }
+   ]
+  },
+  "m1_intro_np": {
+   "url": "/static/audio/m1_intro_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Chào mừng bạn vào Phòng Mục Lục. Hãy mở ngăn thẻ đồng tìm số ngăn kệ, bật đèn bàn xanh lục tìm đúng cuốn ấn bản tôi dặn để lấy mã mở hộp thẻ từ.",
+   "duration": 8.8,
+   "words": [
+    {
+     "w": "Chào",
+     "start": 0.0,
+     "end": 0.12
+    },
+    {
+     "w": "mừng",
+     "start": 0.16,
+     "end": 0.28
+    },
+    {
+     "w": "bạn",
+     "start": 0.32,
+     "end": 0.56
+    },
+    {
+     "w": "vào",
+     "start": 0.6,
+     "end": 0.72
+    },
+    {
+     "w": "Phòng",
+     "start": 0.8,
+     "end": 0.96
+    },
+    {
+     "w": "Mục",
+     "start": 1.0,
+     "end": 1.12
+    },
+    {
+     "w": "Lục.",
+     "start": 1.16,
+     "end": 1.44
+    },
+    {
+     "w": "Hãy",
+     "start": 1.84,
+     "end": 1.96
+    },
+    {
+     "w": "mở",
+     "start": 2.0,
+     "end": 2.16
+    },
+    {
+     "w": "ngăn",
+     "start": 2.2,
+     "end": 2.32
+    },
+    {
+     "w": "thẻ",
+     "start": 2.4,
+     "end": 2.52
+    },
+    {
+     "w": "đồng",
+     "start": 2.56,
+     "end": 2.8
+    },
+    {
+     "w": "tìm",
+     "start": 2.96,
+     "end": 3.2
+    },
+    {
+     "w": "số",
+     "start": 3.28,
+     "end": 3.44
+    },
+    {
+     "w": "ngăn",
+     "start": 3.48,
+     "end": 3.6
+    },
+    {
+     "w": "kệ,",
+     "start": 3.68,
+     "end": 4.24
+    },
+    {
+     "w": "bật",
+     "start": 4.32,
+     "end": 4.48
+    },
+    {
+     "w": "đèn",
+     "start": 4.52,
+     "end": 4.64
+    },
+    {
+     "w": "bàn",
+     "start": 4.72,
+     "end": 4.88
+    },
+    {
+     "w": "xanh",
+     "start": 4.96,
+     "end": 5.04
+    },
+    {
+     "w": "lục",
+     "start": 5.12,
+     "end": 5.28
+    },
+    {
+     "w": "tìm",
+     "start": 5.44,
+     "end": 5.68
+    },
+    {
+     "w": "đúng",
+     "start": 5.76,
+     "end": 5.92
+    },
+    {
+     "w": "cuốn",
+     "start": 6.0,
+     "end": 6.16
+    },
+    {
+     "w": "ấn",
+     "start": 6.24,
+     "end": 6.32
+    },
+    {
+     "w": "bản",
+     "start": 6.4,
+     "end": 6.56
+    },
+    {
+     "w": "tôi",
+     "start": 6.6,
+     "end": 6.72
+    },
+    {
+     "w": "dặn",
+     "start": 6.76,
+     "end": 6.96
+    },
+    {
+     "w": "để",
+     "start": 7.12,
+     "end": 7.28
+    },
+    {
+     "w": "lấy",
+     "start": 7.32,
+     "end": 7.44
+    },
+    {
+     "w": "mã",
+     "start": 7.52,
+     "end": 7.68
+    },
+    {
+     "w": "mở",
+     "start": 7.76,
+     "end": 7.92
+    },
+    {
+     "w": "hộp",
+     "start": 7.96,
+     "end": 8.08
+    },
+    {
+     "w": "thẻ",
+     "start": 8.12,
+     "end": 8.24
+    },
+    {
+     "w": "từ.",
+     "start": 8.32,
+     "end": 8.8
+    }
+   ]
+  },
+  "m2_intro_np": {
+   "url": "/static/audio/m2_intro_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Đây là Quầy Đóng Gói Bảo Quản. Đêm mưa độ ẩm rất cao, bạn hãy xem năm in của cuốn sách trong hồ sơ để chọn đúng hộp bảo quản và ngăn tủ kính nhé.",
+   "duration": 9.04,
+   "words": [
+    {
+     "w": "Đây",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "w": "là",
+     "start": 0.32,
+     "end": 0.4
+    },
+    {
+     "w": "Quầy",
+     "start": 0.48,
+     "end": 0.64
+    },
+    {
+     "w": "Đóng",
+     "start": 0.68,
+     "end": 0.8
+    },
+    {
+     "w": "Gói",
+     "start": 0.88,
+     "end": 0.96
+    },
+    {
+     "w": "Bảo",
+     "start": 1.04,
+     "end": 1.2
+    },
+    {
+     "w": "Quản.",
+     "start": 1.28,
+     "end": 1.8
+    },
+    {
+     "w": "Đêm",
+     "start": 2.08,
+     "end": 2.24
+    },
+    {
+     "w": "mưa",
+     "start": 2.28,
+     "end": 2.48
+    },
+    {
+     "w": "độ",
+     "start": 2.64,
+     "end": 2.8
+    },
+    {
+     "w": "ẩm",
+     "start": 2.92,
+     "end": 3.04
+    },
+    {
+     "w": "rất",
+     "start": 3.08,
+     "end": 3.28
+    },
+    {
+     "w": "cao,",
+     "start": 3.4,
+     "end": 4.0
+    },
+    {
+     "w": "bạn",
+     "start": 4.08,
+     "end": 4.16
+    },
+    {
+     "w": "hãy",
+     "start": 4.2,
+     "end": 4.32
+    },
+    {
+     "w": "xem",
+     "start": 4.36,
+     "end": 4.56
+    },
+    {
+     "w": "năm",
+     "start": 4.6,
+     "end": 4.72
+    },
+    {
+     "w": "in",
+     "start": 4.8,
+     "end": 4.96
+    },
+    {
+     "w": "của",
+     "start": 5.0,
+     "end": 5.12
+    },
+    {
+     "w": "cuốn",
+     "start": 5.16,
+     "end": 5.28
+    },
+    {
+     "w": "sách",
+     "start": 5.36,
+     "end": 5.52
+    },
+    {
+     "w": "trong",
+     "start": 5.56,
+     "end": 5.68
+    },
+    {
+     "w": "hồ",
+     "start": 5.76,
+     "end": 5.84
+    },
+    {
+     "w": "sơ",
+     "start": 6.0,
+     "end": 6.16
+    },
+    {
+     "w": "để",
+     "start": 6.4,
+     "end": 6.56
+    },
+    {
+     "w": "chọn",
+     "start": 6.6,
+     "end": 6.8
+    },
+    {
+     "w": "đúng",
+     "start": 6.84,
+     "end": 7.04
+    },
+    {
+     "w": "hộp",
+     "start": 7.08,
+     "end": 7.2
+    },
+    {
+     "w": "bảo",
+     "start": 7.28,
+     "end": 7.44
+    },
+    {
+     "w": "quản",
+     "start": 7.48,
+     "end": 7.68
+    },
+    {
+     "w": "và",
+     "start": 7.76,
+     "end": 7.92
+    },
+    {
+     "w": "ngăn",
+     "start": 8.0,
+     "end": 8.16
+    },
+    {
+     "w": "tủ",
+     "start": 8.2,
+     "end": 8.32
+    },
+    {
+     "w": "kính",
+     "start": 8.4,
+     "end": 8.56
+    },
+    {
+     "w": "nhé.",
+     "start": 8.6,
+     "end": 9.04
+    }
+   ]
+  },
+  "m3_intro_np": {
+   "url": "/static/audio/m3_intro_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Chỉ còn bước cuối tại Quầy Tự Thanh Toán. Bạn hãy kiểm tra đúng khoản cọc hai trăm nghìn đồng, lưu ý đường truyền đêm mưa thất thường và xác nhận mã OTP trên điện thoại cá nhân để mở cổng.",
+   "duration": 10.88,
+   "words": [
+    {
+     "w": "Chỉ",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "còn",
+     "start": 0.2,
+     "end": 0.32
+    },
+    {
+     "w": "bước",
+     "start": 0.36,
+     "end": 0.56
+    },
+    {
+     "w": "cuối",
+     "start": 0.64,
+     "end": 0.88
+    },
+    {
+     "w": "tại",
+     "start": 1.04,
+     "end": 1.2
+    },
+    {
+     "w": "Quầy",
+     "start": 1.28,
+     "end": 1.44
+    },
+    {
+     "w": "Tự",
+     "start": 1.6,
+     "end": 1.68
+    },
+    {
+     "w": "Thanh",
+     "start": 1.76,
+     "end": 1.88
+    },
+    {
+     "w": "Toán.",
+     "start": 1.92,
+     "end": 2.32
+    },
+    {
+     "w": "Bạn",
+     "start": 2.72,
+     "end": 2.8
+    },
+    {
+     "w": "hãy",
+     "start": 2.84,
+     "end": 2.933
+    },
+    {
+     "w": "kiểm",
+     "start": 2.96,
+     "end": 3.12
+    },
+    {
+     "w": "tra",
+     "start": 3.2,
+     "end": 3.36
+    },
+    {
+     "w": "đúng",
+     "start": 3.44,
+     "end": 3.6
+    },
+    {
+     "w": "khoản",
+     "start": 3.68,
+     "end": 3.84
+    },
+    {
+     "w": "cọc",
+     "start": 3.92,
+     "end": 4.08
+    },
+    {
+     "w": "hai",
+     "start": 4.16,
+     "end": 4.24
+    },
+    {
+     "w": "trăm",
+     "start": 4.32,
+     "end": 4.44
+    },
+    {
+     "w": "nghìn",
+     "start": 4.48,
+     "end": 4.667
+    },
+    {
+     "w": "đồng,",
+     "start": 4.72,
+     "end": 5.28
+    },
+    {
+     "w": "lưu",
+     "start": 5.36,
+     "end": 5.52
+    },
+    {
+     "w": "ý",
+     "start": 5.6,
+     "end": 5.76
+    },
+    {
+     "w": "đường",
+     "start": 6.0,
+     "end": 6.16
+    },
+    {
+     "w": "truyền",
+     "start": 6.2,
+     "end": 6.4
+    },
+    {
+     "w": "đêm",
+     "start": 6.48,
+     "end": 6.64
+    },
+    {
+     "w": "mưa",
+     "start": 6.68,
+     "end": 6.8
+    },
+    {
+     "w": "thất",
+     "start": 6.88,
+     "end": 7.04
+    },
+    {
+     "w": "thường",
+     "start": 7.08,
+     "end": 7.36
+    },
+    {
+     "w": "và",
+     "start": 7.6,
+     "end": 7.76
+    },
+    {
+     "w": "xác",
+     "start": 7.84,
+     "end": 7.92
+    },
+    {
+     "w": "nhận",
+     "start": 8.0,
+     "end": 8.16
+    },
+    {
+     "w": "mã",
+     "start": 8.24,
+     "end": 8.4
+    },
+    {
+     "w": "OTP",
+     "start": 8.48,
+     "end": 9.04
+    },
+    {
+     "w": "trên",
+     "start": 9.08,
+     "end": 9.2
+    },
+    {
+     "w": "điện",
+     "start": 9.24,
+     "end": 9.36
+    },
+    {
+     "w": "thoại",
+     "start": 9.4,
+     "end": 9.52
+    },
+    {
+     "w": "cá",
+     "start": 9.6,
+     "end": 9.68
+    },
+    {
+     "w": "nhân",
+     "start": 9.76,
+     "end": 9.92
+    },
+    {
+     "w": "để",
+     "start": 10.0,
+     "end": 10.16
+    },
+    {
+     "w": "mở",
+     "start": 10.2,
+     "end": 10.32
+    },
+    {
+     "w": "cổng.",
+     "start": 10.4,
+     "end": 10.88
+    }
+   ]
+  },
+  "story_ending_np": {
+   "url": "/static/audio/story_ending_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Ngoài hiên mưa đêm đã ngớt dần. Cổng đồng Thư viện đã rộng mở, cuốn ấn bản quý được bảo quản an toàn và biên lai đặt cọc khớp hoàn hảo. Cảm ơn bạn đã đồng hành xuất sắc trong đêm nay.",
+   "duration": 11.52,
+   "words": [
+    {
+     "w": "Ngoài",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "w": "hiên",
+     "start": 0.32,
+     "end": 0.64
+    },
+    {
+     "w": "mưa",
+     "start": 0.88,
+     "end": 1.12
+    },
+    {
+     "w": "đêm",
+     "start": 1.2,
+     "end": 1.44
+    },
+    {
+     "w": "đã",
+     "start": 1.48,
+     "end": 1.6
+    },
+    {
+     "w": "ngớt",
+     "start": 1.64,
+     "end": 1.84
+    },
+    {
+     "w": "dần.",
+     "start": 1.88,
+     "end": 2.44
+    },
+    {
+     "w": "Cổng",
+     "start": 2.72,
+     "end": 2.84
+    },
+    {
+     "w": "đồng",
+     "start": 2.88,
+     "end": 3.04
+    },
+    {
+     "w": "Thư",
+     "start": 3.12,
+     "end": 3.2
+    },
+    {
+     "w": "viện",
+     "start": 3.28,
+     "end": 3.52
+    },
+    {
+     "w": "đã",
+     "start": 3.547,
+     "end": 3.6
+    },
+    {
+     "w": "rộng",
+     "start": 3.68,
+     "end": 3.92
+    },
+    {
+     "w": "mở,",
+     "start": 3.96,
+     "end": 4.56
+    },
+    {
+     "w": "cuốn",
+     "start": 4.6,
+     "end": 4.72
+    },
+    {
+     "w": "ấn",
+     "start": 4.8,
+     "end": 4.88
+    },
+    {
+     "w": "bản",
+     "start": 4.96,
+     "end": 5.12
+    },
+    {
+     "w": "quý",
+     "start": 5.2,
+     "end": 5.36
+    },
+    {
+     "w": "được",
+     "start": 5.44,
+     "end": 5.6
+    },
+    {
+     "w": "bảo",
+     "start": 5.64,
+     "end": 5.76
+    },
+    {
+     "w": "quản",
+     "start": 5.84,
+     "end": 6.0
+    },
+    {
+     "w": "an",
+     "start": 6.08,
+     "end": 6.24
+    },
+    {
+     "w": "toàn",
+     "start": 6.32,
+     "end": 6.56
+    },
+    {
+     "w": "và",
+     "start": 6.88,
+     "end": 6.96
+    },
+    {
+     "w": "biên",
+     "start": 7.0,
+     "end": 7.2
+    },
+    {
+     "w": "lai",
+     "start": 7.24,
+     "end": 7.36
+    },
+    {
+     "w": "đặt",
+     "start": 7.44,
+     "end": 7.6
+    },
+    {
+     "w": "cọc",
+     "start": 7.64,
+     "end": 7.84
+    },
+    {
+     "w": "khớp",
+     "start": 7.88,
+     "end": 8.08
+    },
+    {
+     "w": "hoàn",
+     "start": 8.16,
+     "end": 8.32
+    },
+    {
+     "w": "hảo.",
+     "start": 8.4,
+     "end": 8.64
+    },
+    {
+     "w": "Cảm",
+     "start": 9.12,
+     "end": 9.24
+    },
+    {
+     "w": "ơn",
+     "start": 9.28,
+     "end": 9.36
+    },
+    {
+     "w": "bạn",
+     "start": 9.44,
+     "end": 9.6
+    },
+    {
+     "w": "đã",
+     "start": 9.68,
+     "end": 9.76
+    },
+    {
+     "w": "đồng",
+     "start": 9.8,
+     "end": 9.92
+    },
+    {
+     "w": "hành",
+     "start": 10.0,
+     "end": 10.16
+    },
+    {
+     "w": "xuất",
+     "start": 10.24,
+     "end": 10.4
+    },
+    {
+     "w": "sắc",
+     "start": 10.48,
+     "end": 10.64
+    },
+    {
+     "w": "trong",
+     "start": 10.72,
+     "end": 10.84
+    },
+    {
+     "w": "đêm",
+     "start": 10.88,
+     "end": 10.96
+    },
+    {
+     "w": "nay.",
+     "start": 11.04,
+     "end": 11.52
+    }
+   ]
+  },
+  "m0_ok_np": {
+   "url": "/static/audio/m0_ok_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Thẻ thành viên đã khớp. Cánh cửa gỗ sồi đang mở — mời bạn bước vào phòng lưu trữ ấn bản hiếm.",
+   "duration": 5.92,
+   "words": [
+    {
+     "w": "Thẻ",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "thành",
+     "start": 0.2,
+     "end": 0.32
+    },
+    {
+     "w": "viên",
+     "start": 0.4,
+     "end": 0.56
+    },
+    {
+     "w": "đã",
+     "start": 0.6,
+     "end": 0.72
+    },
+    {
+     "w": "khớp.",
+     "start": 0.8,
+     "end": 1.2
+    },
+    {
+     "w": "Cánh",
+     "start": 1.52,
+     "end": 1.68
+    },
+    {
+     "w": "cửa",
+     "start": 1.72,
+     "end": 1.84
+    },
+    {
+     "w": "gỗ",
+     "start": 1.92,
+     "end": 2.08
+    },
+    {
+     "w": "sồi",
+     "start": 2.16,
+     "end": 2.32
+    },
+    {
+     "w": "đang",
+     "start": 2.4,
+     "end": 2.56
+    },
+    {
+     "w": "mở",
+     "start": 2.64,
+     "end": 2.8
+    },
+    {
+     "w": "—",
+     "start": 3.36,
+     "end": 3.387
+    },
+    {
+     "w": "mời",
+     "start": 3.413,
+     "end": 3.52
+    },
+    {
+     "w": "bạn",
+     "start": 3.6,
+     "end": 3.76
+    },
+    {
+     "w": "bước",
+     "start": 3.84,
+     "end": 4.0
+    },
+    {
+     "w": "vào",
+     "start": 4.04,
+     "end": 4.16
+    },
+    {
+     "w": "phòng",
+     "start": 4.2,
+     "end": 4.32
+    },
+    {
+     "w": "lưu",
+     "start": 4.4,
+     "end": 4.56
+    },
+    {
+     "w": "trữ",
+     "start": 4.64,
+     "end": 4.8
+    },
+    {
+     "w": "ấn",
+     "start": 4.96,
+     "end": 5.12
+    },
+    {
+     "w": "bản",
+     "start": 5.2,
+     "end": 5.36
+    },
+    {
+     "w": "hiếm.",
+     "start": 5.4,
+     "end": 5.92
+    }
+   ],
+   "raw_cache_key": "756b26932bd4ea97",
+   "duration_file": 5.833,
+   "r38_delay_samples": 335
+  },
+  "m0_err_np": {
+   "url": "/static/audio/m0_err_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Trạm kiểm thẻ vừa báo lỗi. Bạn kiểm tra lại đúng tên và mã hẹn trên Phiếu Hẹn Bỏ Túi nhé.",
+   "duration": 5.04,
+   "words": [
+    {
+     "w": "Trạm",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "kiểm",
+     "start": 0.24,
+     "end": 0.4
+    },
+    {
+     "w": "thẻ",
+     "start": 0.44,
+     "end": 0.56
+    },
+    {
+     "w": "vừa",
+     "start": 0.64,
+     "end": 0.8
+    },
+    {
+     "w": "báo",
+     "start": 0.84,
+     "end": 0.96
+    },
+    {
+     "w": "lỗi.",
+     "start": 1.0,
+     "end": 1.48
+    },
+    {
+     "w": "Bạn",
+     "start": 1.68,
+     "end": 1.84
+    },
+    {
+     "w": "kiểm",
+     "start": 1.92,
+     "end": 2.04
+    },
+    {
+     "w": "tra",
+     "start": 2.08,
+     "end": 2.24
+    },
+    {
+     "w": "lại",
+     "start": 2.28,
+     "end": 2.4
+    },
+    {
+     "w": "đúng",
+     "start": 2.48,
+     "end": 2.64
+    },
+    {
+     "w": "tên",
+     "start": 2.72,
+     "end": 2.96
+    },
+    {
+     "w": "và",
+     "start": 3.04,
+     "end": 3.12
+    },
+    {
+     "w": "mã",
+     "start": 3.2,
+     "end": 3.36
+    },
+    {
+     "w": "hẹn",
+     "start": 3.4,
+     "end": 3.6
+    },
+    {
+     "w": "trên",
+     "start": 3.64,
+     "end": 3.76
+    },
+    {
+     "w": "Phiếu",
+     "start": 3.84,
+     "end": 4.0
+    },
+    {
+     "w": "Hẹn",
+     "start": 4.04,
+     "end": 4.16
+    },
+    {
+     "w": "Bỏ",
+     "start": 4.2,
+     "end": 4.32
+    },
+    {
+     "w": "Túi",
+     "start": 4.4,
+     "end": 4.56
+    },
+    {
+     "w": "nhé.",
+     "start": 4.64,
+     "end": 5.04
+    }
+   ],
+   "raw_cache_key": "6fe89846e655a72b",
+   "duration_file": 4.953,
+   "r38_delay_samples": 335
+  },
+  "m1_ok_np": {
+   "url": "/static/audio/m1_ok_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Đúng ba số chốt đồng rồi! Thẻ Từ Kho Sách đã bật ra, cửa sang Buồng Khí Áp cũng vừa mở.",
+   "duration": 5.68,
+   "words": [
+    {
+     "w": "Đúng",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "w": "ba",
+     "start": 0.32,
+     "end": 0.48
+    },
+    {
+     "w": "số",
+     "start": 0.56,
+     "end": 0.68
+    },
+    {
+     "w": "chốt",
+     "start": 0.72,
+     "end": 0.88
+    },
+    {
+     "w": "đồng",
+     "start": 0.96,
+     "end": 1.12
+    },
+    {
+     "w": "rồi!",
+     "start": 1.2,
+     "end": 1.64
+    },
+    {
+     "w": "Thẻ",
+     "start": 1.84,
+     "end": 2.0
+    },
+    {
+     "w": "Từ",
+     "start": 2.08,
+     "end": 2.16
+    },
+    {
+     "w": "Kho",
+     "start": 2.24,
+     "end": 2.32
+    },
+    {
+     "w": "Sách",
+     "start": 2.4,
+     "end": 2.64
+    },
+    {
+     "w": "đã",
+     "start": 2.667,
+     "end": 2.72
+    },
+    {
+     "w": "bật",
+     "start": 2.8,
+     "end": 2.96
+    },
+    {
+     "w": "ra,",
+     "start": 3.04,
+     "end": 3.6
+    },
+    {
+     "w": "cửa",
+     "start": 3.68,
+     "end": 3.84
+    },
+    {
+     "w": "sang",
+     "start": 3.92,
+     "end": 4.08
+    },
+    {
+     "w": "Buồng",
+     "start": 4.12,
+     "end": 4.24
+    },
+    {
+     "w": "Khí",
+     "start": 4.32,
+     "end": 4.44
+    },
+    {
+     "w": "Áp",
+     "start": 4.48,
+     "end": 4.64
+    },
+    {
+     "w": "cũng",
+     "start": 4.8,
+     "end": 4.88
+    },
+    {
+     "w": "vừa",
+     "start": 4.96,
+     "end": 5.12
+    },
+    {
+     "w": "mở.",
+     "start": 5.2,
+     "end": 5.68
+    }
+   ],
+   "raw_cache_key": "81e45b5822155974",
+   "duration_file": 5.593,
+   "r38_delay_samples": 335
+  },
+  "m1_err_np": {
+   "url": "/static/audio/m1_err_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Ổ khóa đồng chưa nhúc nhích. Bạn soi kỹ lại tờ dặn của tôi và sáu ấn bản dưới ánh đèn xanh lục xem.",
+   "duration": 6.24,
+   "words": [
+    {
+     "w": "Ổ",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "khóa",
+     "start": 0.2,
+     "end": 0.32
+    },
+    {
+     "w": "đồng",
+     "start": 0.4,
+     "end": 0.64
+    },
+    {
+     "w": "chưa",
+     "start": 0.72,
+     "end": 0.88
+    },
+    {
+     "w": "nhúc",
+     "start": 0.92,
+     "end": 1.04
+    },
+    {
+     "w": "nhích.",
+     "start": 1.12,
+     "end": 1.44
+    },
+    {
+     "w": "Bạn",
+     "start": 2.0,
+     "end": 2.16
+    },
+    {
+     "w": "soi",
+     "start": 2.24,
+     "end": 2.4
+    },
+    {
+     "w": "kỹ",
+     "start": 2.48,
+     "end": 2.64
+    },
+    {
+     "w": "lại",
+     "start": 2.68,
+     "end": 2.8
+    },
+    {
+     "w": "tờ",
+     "start": 2.88,
+     "end": 2.96
+    },
+    {
+     "w": "dặn",
+     "start": 3.04,
+     "end": 3.2
+    },
+    {
+     "w": "của",
+     "start": 3.24,
+     "end": 3.36
+    },
+    {
+     "w": "tôi",
+     "start": 3.44,
+     "end": 3.68
+    },
+    {
+     "w": "và",
+     "start": 3.84,
+     "end": 4.0
+    },
+    {
+     "w": "sáu",
+     "start": 4.16,
+     "end": 4.32
+    },
+    {
+     "w": "ấn",
+     "start": 4.4,
+     "end": 4.48
+    },
+    {
+     "w": "bản",
+     "start": 4.56,
+     "end": 4.8
+    },
+    {
+     "w": "dưới",
+     "start": 4.84,
+     "end": 4.96
+    },
+    {
+     "w": "ánh",
+     "start": 5.04,
+     "end": 5.12
+    },
+    {
+     "w": "đèn",
+     "start": 5.2,
+     "end": 5.32
+    },
+    {
+     "w": "xanh",
+     "start": 5.36,
+     "end": 5.52
+    },
+    {
+     "w": "lục",
+     "start": 5.56,
+     "end": 5.68
+    },
+    {
+     "w": "xem.",
+     "start": 5.76,
+     "end": 6.24
+    }
+   ],
+   "raw_cache_key": "87cab3215d34a1db",
+   "duration_file": 6.153,
+   "r38_delay_samples": 335
+  },
+  "m2_ok_np": {
+   "url": "/static/audio/m2_ok_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Cảm biến khí áp đã chấp nhận — tủ kính nhả khóa êm ru. Ta sang quầy thu ngân chốt bước cuối thôi!",
+   "duration": 6.16,
+   "words": [
+    {
+     "w": "Cảm",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "biến",
+     "start": 0.2,
+     "end": 0.32
+    },
+    {
+     "w": "khí",
+     "start": 0.36,
+     "end": 0.48
+    },
+    {
+     "w": "áp",
+     "start": 0.56,
+     "end": 0.72
+    },
+    {
+     "w": "đã",
+     "start": 0.76,
+     "end": 0.84
+    },
+    {
+     "w": "chấp",
+     "start": 0.88,
+     "end": 1.04
+    },
+    {
+     "w": "nhận",
+     "start": 1.08,
+     "end": 1.28
+    },
+    {
+     "w": "—",
+     "start": 1.68,
+     "end": 1.72
+    },
+    {
+     "w": "tủ",
+     "start": 1.76,
+     "end": 1.84
+    },
+    {
+     "w": "kính",
+     "start": 1.92,
+     "end": 2.16
+    },
+    {
+     "w": "nhả",
+     "start": 2.24,
+     "end": 2.4
+    },
+    {
+     "w": "khóa",
+     "start": 2.48,
+     "end": 2.72
+    },
+    {
+     "w": "êm",
+     "start": 2.8,
+     "end": 2.96
+    },
+    {
+     "w": "ru.",
+     "start": 3.04,
+     "end": 3.52
+    },
+    {
+     "w": "Ta",
+     "start": 3.76,
+     "end": 3.84
+    },
+    {
+     "w": "sang",
+     "start": 3.92,
+     "end": 4.08
+    },
+    {
+     "w": "quầy",
+     "start": 4.12,
+     "end": 4.24
+    },
+    {
+     "w": "thu",
+     "start": 4.28,
+     "end": 4.4
+    },
+    {
+     "w": "ngân",
+     "start": 4.44,
+     "end": 4.64
+    },
+    {
+     "w": "chốt",
+     "start": 4.88,
+     "end": 5.12
+    },
+    {
+     "w": "bước",
+     "start": 5.16,
+     "end": 5.28
+    },
+    {
+     "w": "cuối",
+     "start": 5.36,
+     "end": 5.52
+    },
+    {
+     "w": "thôi!",
+     "start": 5.6,
+     "end": 6.16
+    }
+   ],
+   "raw_cache_key": "74fed90acfc4db5a",
+   "duration_file": 6.073,
+   "r38_delay_samples": 335
+  },
+  "m2_err_np": {
+   "url": "/static/audio/m2_err_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Cảm biến vừa từ chối mở tủ. Độ ẩm đêm mưa đang cao, bạn đối chiếu lại quy chế bao gói và ngăn tủ nhé.",
+   "duration": 6.56,
+   "words": [
+    {
+     "w": "Cảm",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "biến",
+     "start": 0.24,
+     "end": 0.48
+    },
+    {
+     "w": "vừa",
+     "start": 0.56,
+     "end": 0.72
+    },
+    {
+     "w": "từ",
+     "start": 0.8,
+     "end": 0.96
+    },
+    {
+     "w": "chối",
+     "start": 1.04,
+     "end": 1.2
+    },
+    {
+     "w": "mở",
+     "start": 1.24,
+     "end": 1.36
+    },
+    {
+     "w": "tủ.",
+     "start": 1.44,
+     "end": 1.92
+    },
+    {
+     "w": "Độ",
+     "start": 2.16,
+     "end": 2.28
+    },
+    {
+     "w": "ẩm",
+     "start": 2.32,
+     "end": 2.48
+    },
+    {
+     "w": "đêm",
+     "start": 2.52,
+     "end": 2.64
+    },
+    {
+     "w": "mưa",
+     "start": 2.68,
+     "end": 2.8
+    },
+    {
+     "w": "đang",
+     "start": 2.84,
+     "end": 3.04
+    },
+    {
+     "w": "cao,",
+     "start": 3.2,
+     "end": 3.76
+    },
+    {
+     "w": "bạn",
+     "start": 3.84,
+     "end": 4.0
+    },
+    {
+     "w": "đối",
+     "start": 4.04,
+     "end": 4.16
+    },
+    {
+     "w": "chiếu",
+     "start": 4.24,
+     "end": 4.4
+    },
+    {
+     "w": "lại",
+     "start": 4.44,
+     "end": 4.56
+    },
+    {
+     "w": "quy",
+     "start": 4.64,
+     "end": 4.76
+    },
+    {
+     "w": "chế",
+     "start": 4.8,
+     "end": 4.96
+    },
+    {
+     "w": "bao",
+     "start": 5.04,
+     "end": 5.12
+    },
+    {
+     "w": "gói",
+     "start": 5.2,
+     "end": 5.44
+    },
+    {
+     "w": "và",
+     "start": 5.52,
+     "end": 5.64
+    },
+    {
+     "w": "ngăn",
+     "start": 5.68,
+     "end": 5.84
+    },
+    {
+     "w": "tủ",
+     "start": 5.92,
+     "end": 6.08
+    },
+    {
+     "w": "nhé.",
+     "start": 6.12,
+     "end": 6.56
+    }
+   ],
+   "raw_cache_key": "8f59386036385101",
+   "duration_file": 6.473,
+   "r38_delay_samples": 335
+  },
+  "m3_otp_np": {
+   "url": "/static/audio/m3_otp_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Quầy thu ngân cần mã OTP xác thực trên điện thoại của bạn. Mở mục Điện Thoại Nhận OTP để lấy mã nhé.",
+   "duration": 6.64,
+   "words": [
+    {
+     "w": "Quầy",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "thu",
+     "start": 0.2,
+     "end": 0.32
+    },
+    {
+     "w": "ngân",
+     "start": 0.36,
+     "end": 0.56
+    },
+    {
+     "w": "cần",
+     "start": 0.64,
+     "end": 0.8
+    },
+    {
+     "w": "mã",
+     "start": 0.84,
+     "end": 1.04
+    },
+    {
+     "w": "OTP",
+     "start": 1.12,
+     "end": 1.76
+    },
+    {
+     "w": "xác",
+     "start": 1.84,
+     "end": 2.0
+    },
+    {
+     "w": "thực",
+     "start": 2.04,
+     "end": 2.16
+    },
+    {
+     "w": "trên",
+     "start": 2.24,
+     "end": 2.36
+    },
+    {
+     "w": "điện",
+     "start": 2.4,
+     "end": 2.48
+    },
+    {
+     "w": "thoại",
+     "start": 2.56,
+     "end": 2.68
+    },
+    {
+     "w": "của",
+     "start": 2.72,
+     "end": 2.84
+    },
+    {
+     "w": "bạn.",
+     "start": 2.88,
+     "end": 3.12
+    },
+    {
+     "w": "Mở",
+     "start": 3.6,
+     "end": 3.76
+    },
+    {
+     "w": "mục",
+     "start": 3.8,
+     "end": 3.92
+    },
+    {
+     "w": "Điện",
+     "start": 3.96,
+     "end": 4.08
+    },
+    {
+     "w": "Thoại",
+     "start": 4.16,
+     "end": 4.4
+    },
+    {
+     "w": "Nhận",
+     "start": 4.64,
+     "end": 4.88
+    },
+    {
+     "w": "OTP",
+     "start": 4.96,
+     "end": 5.52
+    },
+    {
+     "w": "để",
+     "start": 5.68,
+     "end": 5.76
+    },
+    {
+     "w": "lấy",
+     "start": 5.8,
+     "end": 5.92
+    },
+    {
+     "w": "mã",
+     "start": 5.96,
+     "end": 6.08
+    },
+    {
+     "w": "nhé.",
+     "start": 6.16,
+     "end": 6.64
+    }
+   ],
+   "raw_cache_key": "fb548e0a1a485580",
+   "duration_file": 6.553,
+   "r38_delay_samples": 335
+  },
+  "m3_err_np": {
+   "url": "/static/audio/m3_err_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Giao dịch chưa hợp lệ. Bạn kiểm tra lại biên lai, mã OTP hoặc xem có tờ ghi chú khả nghi nào không nhé.",
+   "duration": 6.8,
+   "words": [
+    {
+     "w": "Giao",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "w": "dịch",
+     "start": 0.28,
+     "end": 0.48
+    },
+    {
+     "w": "chưa",
+     "start": 0.52,
+     "end": 0.64
+    },
+    {
+     "w": "hợp",
+     "start": 0.72,
+     "end": 0.88
+    },
+    {
+     "w": "lệ.",
+     "start": 0.92,
+     "end": 1.32
+    },
+    {
+     "w": "Bạn",
+     "start": 1.52,
+     "end": 1.68
+    },
+    {
+     "w": "kiểm",
+     "start": 1.76,
+     "end": 1.92
+    },
+    {
+     "w": "tra",
+     "start": 2.0,
+     "end": 2.08
+    },
+    {
+     "w": "lại",
+     "start": 2.16,
+     "end": 2.24
+    },
+    {
+     "w": "biên",
+     "start": 2.32,
+     "end": 2.44
+    },
+    {
+     "w": "lai,",
+     "start": 2.48,
+     "end": 3.04
+    },
+    {
+     "w": "mã",
+     "start": 3.12,
+     "end": 3.28
+    },
+    {
+     "w": "OTP",
+     "start": 3.36,
+     "end": 3.92
+    },
+    {
+     "w": "hoặc",
+     "start": 4.24,
+     "end": 4.48
+    },
+    {
+     "w": "xem",
+     "start": 4.64,
+     "end": 4.8
+    },
+    {
+     "w": "có",
+     "start": 4.88,
+     "end": 4.96
+    },
+    {
+     "w": "tờ",
+     "start": 5.0,
+     "end": 5.12
+    },
+    {
+     "w": "ghi",
+     "start": 5.2,
+     "end": 5.28
+    },
+    {
+     "w": "chú",
+     "start": 5.36,
+     "end": 5.52
+    },
+    {
+     "w": "khả",
+     "start": 5.6,
+     "end": 5.76
+    },
+    {
+     "w": "nghi",
+     "start": 5.84,
+     "end": 6.0
+    },
+    {
+     "w": "nào",
+     "start": 6.04,
+     "end": 6.16
+    },
+    {
+     "w": "không",
+     "start": 6.2,
+     "end": 6.32
+    },
+    {
+     "w": "nhé.",
+     "start": 6.36,
+     "end": 6.8
+    }
+   ],
+   "raw_cache_key": "9b718f6597e3113a",
+   "duration_file": 6.713,
+   "r38_delay_samples": 335
+  },
+  "m3_trap_np": {
+   "url": "/static/audio/m3_trap_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Khoan đã! Tờ giấy đó có dấu hiệu đánh lạc hướng — đừng vội tin những chỉ dẫn lạ bên ngoài quy chế.",
+   "duration": 5.84,
+   "words": [
+    {
+     "w": "Khoan",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "đã!",
+     "start": 0.24,
+     "end": 0.48
+    },
+    {
+     "w": "Tờ",
+     "start": 0.96,
+     "end": 1.08
+    },
+    {
+     "w": "giấy",
+     "start": 1.12,
+     "end": 1.28
+    },
+    {
+     "w": "đó",
+     "start": 1.32,
+     "end": 1.52
+    },
+    {
+     "w": "có",
+     "start": 1.6,
+     "end": 1.68
+    },
+    {
+     "w": "dấu",
+     "start": 1.72,
+     "end": 1.84
+    },
+    {
+     "w": "hiệu",
+     "start": 1.92,
+     "end": 2.08
+    },
+    {
+     "w": "đánh",
+     "start": 2.12,
+     "end": 2.24
+    },
+    {
+     "w": "lạc",
+     "start": 2.32,
+     "end": 2.4
+    },
+    {
+     "w": "hướng",
+     "start": 2.48,
+     "end": 2.72
+    },
+    {
+     "w": "—",
+     "start": 3.28,
+     "end": 3.307
+    },
+    {
+     "w": "đừng",
+     "start": 3.333,
+     "end": 3.44
+    },
+    {
+     "w": "vội",
+     "start": 3.52,
+     "end": 3.68
+    },
+    {
+     "w": "tin",
+     "start": 3.8,
+     "end": 3.92
+    },
+    {
+     "w": "những",
+     "start": 3.96,
+     "end": 4.08
+    },
+    {
+     "w": "chỉ",
+     "start": 4.16,
+     "end": 4.28
+    },
+    {
+     "w": "dẫn",
+     "start": 4.32,
+     "end": 4.48
+    },
+    {
+     "w": "lạ",
+     "start": 4.56,
+     "end": 4.72
+    },
+    {
+     "w": "bên",
+     "start": 4.8,
+     "end": 4.88
+    },
+    {
+     "w": "ngoài",
+     "start": 4.96,
+     "end": 5.08
+    },
+    {
+     "w": "quy",
+     "start": 5.12,
+     "end": 5.24
+    },
+    {
+     "w": "chế.",
+     "start": 5.28,
+     "end": 5.84
+    }
+   ],
+   "raw_cache_key": "6ef4e0533b449776",
+   "duration_file": 5.753,
+   "r38_delay_samples": 335
+  },
+  "m3_ok_np": {
+   "url": "/static/audio/m3_ok_np.mp3",
+   "speaker": "Bác Thủ Thư",
+   "subtitle": "Biên lai đã đóng dấu sáp đỏ! Bộ ấn bản hiếm an toàn rồi — cảm ơn bạn đã đồng hành cùng tôi đêm nay.",
+   "duration": 5.92,
+   "words": [
+    {
+     "w": "Biên",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "lai",
+     "start": 0.24,
+     "end": 0.4
+    },
+    {
+     "w": "đã",
+     "start": 0.44,
+     "end": 0.52
+    },
+    {
+     "w": "đóng",
+     "start": 0.56,
+     "end": 0.72
+    },
+    {
+     "w": "dấu",
+     "start": 0.76,
+     "end": 0.88
+    },
+    {
+     "w": "sáp",
+     "start": 0.96,
+     "end": 1.12
+    },
+    {
+     "w": "đỏ!",
+     "start": 1.2,
+     "end": 1.52
+    },
+    {
+     "w": "Bộ",
+     "start": 1.92,
+     "end": 2.08
+    },
+    {
+     "w": "ấn",
+     "start": 2.16,
+     "end": 2.24
+    },
+    {
+     "w": "bản",
+     "start": 2.28,
+     "end": 2.4
+    },
+    {
+     "w": "hiếm",
+     "start": 2.44,
+     "end": 2.64
+    },
+    {
+     "w": "an",
+     "start": 2.72,
+     "end": 2.8
+    },
+    {
+     "w": "toàn",
+     "start": 2.88,
+     "end": 3.12
+    },
+    {
+     "w": "rồi",
+     "start": 3.2,
+     "end": 3.36
+    },
+    {
+     "w": "—",
+     "start": 3.84,
+     "end": 3.88
+    },
+    {
+     "w": "cảm",
+     "start": 3.92,
+     "end": 4.0
+    },
+    {
+     "w": "ơn",
+     "start": 4.08,
+     "end": 4.16
+    },
+    {
+     "w": "bạn",
+     "start": 4.2,
+     "end": 4.4
+    },
+    {
+     "w": "đã",
+     "start": 4.44,
+     "end": 4.52
+    },
+    {
+     "w": "đồng",
+     "start": 4.56,
+     "end": 4.64
+    },
+    {
+     "w": "hành",
+     "start": 4.72,
+     "end": 4.88
+    },
+    {
+     "w": "cùng",
+     "start": 4.92,
+     "end": 5.04
+    },
+    {
+     "w": "tôi",
+     "start": 5.08,
+     "end": 5.2
+    },
+    {
+     "w": "đêm",
+     "start": 5.24,
+     "end": 5.36
+    },
+    {
+     "w": "nay.",
+     "start": 5.44,
+     "end": 5.92
+    }
+   ],
+   "raw_cache_key": "d02cb6a7f9d3c3eb",
+   "duration_file": 5.833,
+   "r38_delay_samples": 335
+  }
+ },
+ "sfx": {
+  "sfx_brass_card_drawer": {
+   "url": "/static/audio/sfx_brass_card_drawer.mp3"
+  },
+  "sfx_brass_lock_unlatch": {
+   "url": "/static/audio/sfx_brass_lock_unlatch.mp3"
+  },
+  "sfx_brass_shopkeeper_bell": {
+   "url": "/static/audio/sfx_brass_shopkeeper_bell.mp3"
+  },
+  "sfx_cashier_504_stall": {
+   "url": "/static/audio/sfx_cashier_504_stall.mp3"
+  },
+  "sfx_heavy_oak_door_creak": {
+   "url": "/static/audio/sfx_heavy_oak_door_creak.mp3"
+  },
+  "sfx_leather_ledger_flip": {
+   "url": "/static/audio/sfx_leather_ledger_flip.mp3"
+  },
+  "sfx_rain_window_ambience": {
+   "url": "/static/audio/sfx_rain_window_ambience.mp3"
+  },
+  "sfx_red_seal_lamp": {
+   "url": "/static/audio/sfx_red_seal_lamp.mp3"
+  },
+  "sfx_terminal_open_type": {
+   "url": "/static/audio/sfx_terminal_open_type.mp3"
+  },
+  "sfx_trap_alert_subtle": {
+   "url": "/static/audio/sfx_trap_alert_subtle.mp3"
+  },
+  "sfx_velvet_wallet_tray": {
+   "url": "/static/audio/sfx_velvet_wallet_tray.mp3"
+  }
+ },
+ "bgm": {
+  "bgm_bookshop_rain_lobby": {
+   "url": "/static/audio/bgm_bookshop_rain_lobby.mp3"
+  },
+  "bgm_vault_appraisal": {
+   "url": "/static/audio/bgm_vault_appraisal.mp3"
+  }
+ }
+}

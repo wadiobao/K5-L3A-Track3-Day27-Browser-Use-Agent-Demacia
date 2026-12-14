@@ -1,0 +1,20 @@
+{
+  "max_cost_usd_per_run": 0.35,
+  "max_calls_per_run": 140,
+  "max_calls_per_step": 3,
+  "max_rpm": 100,
+  "skill_max_chars": 8000,
+  "cost_zero_mult": 3.0,
+  "t0_usd": {
+    "public_case_1": 0.1,
+    "public_case_2": 0.12
+  },
+  "max_steps": 60,
+  "cost_bonus": {
+    "max_points": 5,
+    "full_bonus_at_t0_mult": 0.5,
+    "zero_bonus_at_t0_mult": 1.0,
+    "score_cap": 105,
+    "requires": "4/4 phòng ở cả 3 lượt model thật (A=1, S=1) và 0 điểm phạt"
+  }
+}

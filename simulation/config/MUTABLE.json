@@ -1,0 +1,33 @@
+{
+  "mutable": [
+    "TEAM.md",
+    "harness/__init__.py",
+    "harness/adapters.py",
+    "harness/SKILL.md",
+    "harness/REPORT.md",
+    "harness/pipelines/*",
+    "harness/agent/*",
+    "harness/*.py"
+  ],
+  "mutable_globs": [
+    "TEAM.md",
+    "harness/__init__.py",
+    "harness/adapters.py",
+    "harness/SKILL.md",
+    "harness/REPORT.md",
+    "harness/pipelines/*",
+    "harness/agent/*",
+    "harness/*.py"
+  ],
+  "readonly_globs": [
+    "harness/runtime/**",
+    "simulation/**"
+  ],
+  "required_harness_files": [
+    "TEAM.md",
+    "harness/adapters.py",
+    "harness/SKILL.md",
+    "harness/REPORT.md"
+  ],
+  "note": "Đội chỉ được sửa TEAM.md ở gốc repo và phần bài làm trong harness/ (adapters.py, SKILL.md, REPORT.md, pipelines/*, agent/* và module *.py phụ trực tiếp trong harness/; tối đa 25 tệp .py, tổng <= 512 KB, không symlink). Toàn bộ harness/runtime/** và simulation/** bị khóa chỉ đọc bởi simulation/config/FROZEN.sha256."
+}

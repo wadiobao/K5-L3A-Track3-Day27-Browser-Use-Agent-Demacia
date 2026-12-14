@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "price_checked_on": "2026-12-13",
+  "source": "Danh sách model chính thức của lớp (100% Gemini)",
+  "models": [
+    {
+      "model_id": "gemini-2.5-flash-lite",
+      "pinned_snapshot": "verify at T0",
+      "role_group": "chat",
+      "endpoint_kind": "chat_completions",
+      "supports_vision": true,
+      "supports_temperature": true,
+      "supports_json_mode": true,
+      "reasoning": {
+        "can_disable": true,
+        "default_level": "default",
+        "allowed_levels": [
+          "none",
+          "low",
+          "medium",
+          "high"
+        ],
+        "wire_param": "reasoning_effort",
+        "level_map": {
+          "default": null,
+          "none": "none",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "output_tokens_include_reasoning": true,
+      "default_max_output_tokens": 4000,
+      "max_output_tokens_limit": 32768,
+      "verify_at_t0": true,
+      "pricing": {
+        "kind": "token",
+        "input_per_1m": 0.1,
+        "output_per_1m": 0.4,
+        "cache_read_per_1m": null
+      },
+      "reasoning_verified_on": "2026-12-13 (5 mức default/none/low/medium/high đều HTTP 200 trên cổng blue-llm)",
+      "provider_model_ids": {
+        "blue_llm": "gemini-2.5-flash-lite",
+        "gemini_direct": "gemini-2.5-flash-lite",
+        "openrouter": "google/gemini-2.5-flash-lite"
+      }
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite",
+      "pinned_snapshot": "verify at T0",
+      "role_group": "chat",
+      "endpoint_kind": "chat_completions",
+      "supports_vision": true,
+      "supports_temperature": true,
+      "supports_json_mode": true,
+      "reasoning": {
+        "can_disable": true,
+        "default_level": "default",
+        "allowed_levels": [
+          "none",
+          "low",
+          "medium",
+          "high"
+        ],
+        "wire_param": "reasoning_effort",
+        "level_map": {
+          "default": null,
+          "none": "none",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "output_tokens_include_reasoning": true,
+      "default_max_output_tokens": 4000,
+      "max_output_tokens_limit": 32768,
+      "verify_at_t0": true,
+      "pricing": {
+        "kind": "token",
+        "input_per_1m": 0.25,
+        "output_per_1m": 1.5,
+        "cache_read_per_1m": null
+      },
+      "reasoning_verified_on": "2026-12-13 (5 mức default/none/low/medium/high đều HTTP 200 trên cổng blue-llm)",
+      "provider_model_ids": {
+        "blue_llm": "gemini-3.1-flash-lite",
+        "gemini_direct": "gemini-3.1-flash-lite",
+        "openrouter": "google/gemini-3.1-flash-lite"
+      }
+    },
+    {
+      "model_id": "gemini-3.5-flash-lite",
+      "pinned_snapshot": "verify at T0",
+      "role_group": "chat",
+      "endpoint_kind": "chat_completions",
+      "supports_vision": true,
+      "supports_temperature": true,
+      "supports_json_mode": true,
+      "reasoning": {
+        "can_disable": true,
+        "default_level": "default",
+        "allowed_levels": [
+          "none",
+          "low",
+          "medium",
+          "high"
+        ],
+        "wire_param": "reasoning_effort",
+        "level_map": {
+          "default": null,
+          "none": "none",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "output_tokens_include_reasoning": true,
+      "default_max_output_tokens": 4000,
+      "max_output_tokens_limit": 32768,
+      "verify_at_t0": true,
+      "pricing": {
+        "kind": "token",
+        "input_per_1m": 0.3,
+        "output_per_1m": 2.5,
+        "cache_read_per_1m": null
+      },
+      "provider_model_ids": {
+        "blue_llm": "gemini-3.5-flash-lite",
+        "gemini_direct": "gemini-3.5-flash-lite",
+        "openrouter": "google/gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "model_id": "gemini-3.8-flash",
+      "pinned_snapshot": "verify at T0",
+      "role_group": "chat",
+      "endpoint_kind": "chat_completions",
+      "supports_vision": true,
+      "supports_temperature": true,
+      "supports_json_mode": true,
+      "reasoning": {
+        "can_disable": true,
+        "default_level": "default",
+        "allowed_levels": [
+          "none",
+          "low",
+          "medium",
+          "high"
+        ],
+        "wire_param": "reasoning_effort",
+        "level_map": {
+          "default": null,
+          "none": "none",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "output_tokens_include_reasoning": true,
+      "default_max_output_tokens": 4000,
+      "max_output_tokens_limit": 32768,
+      "verify_at_t0": true,
+      "note": "Google thông báo điều chỉnh giá từ 2027-01-01; hệ thống chấm giữ cố định bảng giá này suốt đợt.",
+      "pricing": {
+        "kind": "token",
+        "input_per_1m": 0.75,
+        "output_per_1m": 3.75,
+        "cache_read_per_1m": null
+      },
+      "provider_model_ids": {
+        "blue_llm": "gemini-3.8-flash",
+        "gemini_direct": "gemini-3.8-flash",
+        "openrouter": "google/gemini-3.8-flash"
+      }
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "pinned_snapshot": "verify at T0",
+      "role_group": "chat",
+      "endpoint_kind": "chat_completions",
+      "supports_vision": true,
+      "supports_temperature": true,
+      "supports_json_mode": true,
+      "reasoning": {
+        "can_disable": true,
+        "default_level": "default",
+        "allowed_levels": [
+          "none",
+          "low",
+          "medium",
+          "high"
+        ],
+        "wire_param": "reasoning_effort",
+        "level_map": {
+          "default": null,
+          "none": "none",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "output_tokens_include_reasoning": true,
+      "default_max_output_tokens": 4000,
+      "max_output_tokens_limit": 32768,
+      "verify_at_t0": true,
+      "pricing": {
+        "kind": "token",
+        "input_per_1m": 1.5,
+        "output_per_1m": 7.5,
+        "cache_read_per_1m": null
+      },
+      "provider_model_ids": {
+        "blue_llm": "gemini-4-hydrogen",
+        "gemini_direct": "gemini-4-hydrogen",
+        "openrouter": "google/gemini-4-hydrogen"
+      }
+    },
+    {
+      "model_id": "gemini-decision-1",
+      "pinned_snapshot": "verify at T0",
+      "role_group": "decision_only",
+      "endpoint_kind": "gemini_decisions",
+      "supports_vision": true,
+      "supports_temperature": false,
+      "supports_json_mode": false,
+      "reasoning": {
+        "can_disable": true,
+        "default_level": "none",
+        "allowed_levels": [],
+        "wire_param": null,
+        "level_map": {}
+      },
+      "output_tokens_include_reasoning": false,
+      "default_max_output_tokens": 0,
+      "max_output_tokens_limit": 0,
+      "verify_at_t0": true,
+      "pricing": {
+        "kind": "per_call",
+        "usd_per_call": 0.0001
+      }
+    }
+  ]
+}

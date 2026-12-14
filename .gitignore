@@ -1,0 +1,29 @@
+# Secrets & API keys (NEVER commit)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*secret*
+
+# Python & virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime state & run logs
+.runtime/
+runs/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
