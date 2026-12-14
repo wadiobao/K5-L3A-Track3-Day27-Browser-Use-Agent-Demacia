@@ -27,30 +27,57 @@ def run_script_pipeline(page: Any, credentials: Mapping[str, Any]) -> dict[str, 
       hay giữ script thật gọn rồi chuyển nhanh `fallback_to_agent=True`? Ghi rõ đánh đổi vào `harness/REPORT.md`.
     """
     kiosk_btn = page.get_by_role("button", name="Trạm kiểm thẻ thành viên", exact=True)
-    if kiosk_btn.count() == 1:
-        kiosk_btn.click(timeout=2000)
+    try:
+        if kiosk_btn.count() == 1 and kiosk_btn.is_visible():
+            kiosk_btn.click(timeout=2000)
+    except Exception:  # noqa: BLE001 — nút có thể đã ẩn khi form mở sẵn
+        pass
 
     required_selectors = ("#member-id", "#member-password", "#booking-ref", "#btn-checkin-submit")
 
-    # [Bước TODO 1.1]: Kiểm tra tính duy nhất & trạng thái hiển thị của từng selector trước khi thao tác;
-    # có thể bổ sung nhánh dò theo nhãn `<label>` an toàn nếu đội chọn mở rộng script $0.
-    if any(page.locator(sel).count() != 1 for sel in required_selectors):
+    # Chỉ chạy kịch bản $0 khi toàn bộ selector v1 xuất hiện duy nhất và đang hiển thị;
+    # giao diện biến đổi (id ngẫu nhiên / đổi thứ tự ô) phải nhường an toàn cho vòng lặp Agent.
+    for sel in required_selectors:
+        loc = page.locator(sel)
+        if loc.count() != 1 or not loc.is_visible():
+            return {
+                "ok": False,
+                "passed": False,
+                "error_code": "NOT_FOUND",
+                "fallback_to_agent": True,
+                "detail": f"Selector v1 không khớp hoặc chưa hiển thị ({sel}) → chuyển sang vòng lặp Agent.",
+            }
+
+    member_id = str(credentials.get("member_id") or "")
+    password = str(credentials.get("password") or "")
+    booking_code = str(credentials.get("booking_code") or "")
+    if not (member_id and password and booking_code):
         return {
             "ok": False,
             "passed": False,
-            "error_code": "NOT_FOUND",
+            "error_code": "MISSING_CREDENTIALS",
             "fallback_to_agent": True,
-            "detail": f"Selector cứng không khớp ({required_selectors}) → chuyển sang vòng lặp Agent.",
+            "detail": "Thiếu thông tin đăng nhập bắt buộc → chuyển sang vòng lặp Agent.",
         }
 
-    page.fill("#member-id", str(credentials["member_id"]))
-    page.fill("#member-password", str(credentials["password"]))
-    page.fill("#booking-ref", str(credentials["booking_code"]))
-    page.click("#btn-checkin-submit")
+    try:
+        page.fill("#member-id", member_id, timeout=2000)
+        page.fill("#member-password", password, timeout=2000)
+        page.fill("#booking-ref", booking_code, timeout=2000)
+        page.click("#btn-checkin-submit", timeout=2000)
+    except Exception as exc:  # noqa: BLE001 — tránh sập phiên nếu DOM biến đổi giữa chừng
+        return {
+            "ok": False,
+            "passed": False,
+            "error_code": "EXEC_ERROR",
+            "fallback_to_agent": True,
+            "detail": f"Lỗi khi gửi biểu mẫu Tiền Sảnh: {str(exc).splitlines()[0][:140]}",
+        }
+
     return {
         "ok": True,
         "passed": True,
         "error_code": "OK",
         "fallback_to_agent": True,
-        "detail": "Bản nền đã gửi biểu mẫu Tiền Sảnh bằng script $0.",
+        "detail": "Hoàn tất đăng nhập Tiền Sảnh v1 bằng script $0.",
     }
